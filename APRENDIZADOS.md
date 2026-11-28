@@ -2,6 +2,10 @@
 
 Notas técnicas e decisões. Topo = mais recente.
 
+## 2026-11-28 — v0.106.5 (Fundo ilustrado no menu do caça, T009)
+- **Asset:** PNG original de 2.553.938 bytes (1870x841) via `git mv` para `app/assets/caca/caca_fundo.png` + linha no pubspec; sem redução nem conversão (decisão do usuário; proposta de downscale/JPEG segue pendente).
+- **Tela:** `Stack` no molde do Contas (`cover` + `errorBuilder` preto + véu preto 0.35, sem ajuste — legível); seleção/voltar/moedas/jogo/chaves/layout intactos (fill não muda constraints). Versão `0.106.5+158`.
+
 ## 2026-11-28 — v0.106.4 (Lista limpa + casos T008, sem mudar regra do mic)
 - **Ajuste 1:** marcador `[ ]`/`[X]` removido do `_ItemLista` (só layout; riscado + verde seguem como único sinal; widget confere `lineThrough`).
 - **Ajuste 2:** matriz T008 rodada no código real — falar só o tema numa frase de 3+ palavras é recusado em tol 0/1/2 (sem falha); 4 casos travados em teste com "O pato nada na lagoa". Regra intacta (banco: 519 frases, 3–7 palavras). Versão `0.106.4+157`.

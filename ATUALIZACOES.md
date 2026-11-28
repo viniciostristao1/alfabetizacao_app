@@ -2,6 +2,9 @@
 
 Mudanças visíveis para o usuário. Topo = mais recente.
 
+## v0.106.5 (2026-11-28)
+- **Menu do caça-palavras com fundo ilustrado:** a tela de escolha de tema e nível agora tem a arte (planeta, foguete e turma) de fundo, com véu escuro para tudo continuar legível.
+
 ## v0.106.4 (2026-11-28)
 - **Lista do caça-palavras sem marcadores:** saiu o `[ ]`/`[X]` da frente de cada palavra — a achada continua riscada e verde, mais limpa para a criança ler.
 
