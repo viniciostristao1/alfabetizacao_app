@@ -79,12 +79,29 @@ class _CacaMenuScreenState extends State<CacaMenuScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+      body: Stack(
+        children: [
+          // Fundo ilustrado da categoria (molde ContasMenuScreen).
+          Positioned.fill(
+            child: Image.asset(
+              'assets/caca/caca_fundo.png',
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) =>
+                  const ColoredBox(color: Colors.black),
+            ),
+          ),
+          // Véu escuro (0.35, mais forte que o 0.22 do Contas) para os
+          // cartões e o resumo lerem bem sobre a ilustração.
+          Positioned.fill(
+            child: Container(
+                color: Colors.black.withValues(alpha: 0.35)),
+          ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
               Row(
                 children: [
                   Material(
@@ -188,6 +205,8 @@ class _CacaMenuScreenState extends State<CacaMenuScreen> {
             ],
           ),
         ),
+        ),
+      ],
       ),
     );
   }

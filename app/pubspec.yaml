@@ -64,6 +64,7 @@ flutter:
     - assets/futebol/futebol_temas.png
     - assets/futebol/futebol_campo.png
     - assets/contas/contas_fundo.png
+    - assets/caca/caca_fundo.png
     - assets/home/home_fundo.png
     - assets/colecao/colecao_fundo.png
     - assets/historinhas/gato_esperto_1.jpg
