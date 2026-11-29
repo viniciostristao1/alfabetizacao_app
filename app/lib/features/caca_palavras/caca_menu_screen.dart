@@ -246,13 +246,28 @@ class _CacaMenuScreenState extends State<CacaMenuScreen> {
   }
 
   Widget _rotulo(String texto) {
-    return Text(
-      texto,
-      style: const TextStyle(
-          color: Colors.white70,
-          fontSize: 12,
-          fontWeight: FontWeight.w800,
-          letterSpacing: 0.5),
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.55),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Colors.white24),
+        ),
+        child: Text(
+          texto,
+          style: const TextStyle(
+              color: Colors.white,
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.5,
+              shadows: [
+                Shadow(
+                    color: Colors.black, blurRadius: 4, offset: Offset(0, 1)),
+              ]),
+        ),
+      ),
     );
   }
 
@@ -330,16 +345,30 @@ class _CacaMenuScreenState extends State<CacaMenuScreen> {
           ],
         ),
         const SizedBox(height: 6),
-        Text(
-          _resumo,
-          key: const Key('caca-resumo'),
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-              color: Colors.white,
-              fontSize: 13,
-              fontWeight: FontWeight.w800),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: BoxDecoration(
+            color: Colors.black.withValues(alpha: 0.55),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: Colors.white24),
+          ),
+          child: Text(
+            _resumo,
+            key: const Key('caca-resumo'),
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+                color: Colors.white,
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                shadows: [
+                  Shadow(
+                      color: Colors.black,
+                      blurRadius: 4,
+                      offset: Offset(0, 1)),
+                ]),
+          ),
         ),
         const SizedBox(height: 6),
         SizedBox(
@@ -363,7 +392,8 @@ class _CacaMenuScreenState extends State<CacaMenuScreen> {
 }
 
 /// Estilo ÚNICO de seleção (temas e níveis): selecionado = borda 3 + fundo
-/// na cor; não-selecionado = fundo escuro + borda fina clara. Overlays do
+/// na cor (mais forte p/ destacar da ilustração); não-selecionado = fundo
+/// preto semi-opaco (~75%) + borda clara fina. Overlays do
 /// InkWell neutralizados para nenhum cartão ficar com cinza fantasma.
 class _TemaCard extends StatelessWidget {
   const _TemaCard(
@@ -380,8 +410,8 @@ class _TemaCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: selecionado
-          ? categoria.cor.withValues(alpha: 0.35)
-          : Colors.white.withValues(alpha: 0.07),
+          ? categoria.cor.withValues(alpha: 0.60)
+          : Colors.black.withValues(alpha: 0.75),
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
@@ -394,7 +424,9 @@ class _TemaCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: selecionado ? categoria.cor : Colors.white24,
+              color: selecionado
+                  ? categoria.cor
+                  : Colors.white.withValues(alpha: 0.60),
               width: selecionado ? 3 : 1,
             ),
           ),
@@ -410,7 +442,13 @@ class _TemaCard extends StatelessWidget {
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 14,
-                      fontWeight: FontWeight.w800),
+                      fontWeight: FontWeight.w800,
+                      shadows: [
+                        Shadow(
+                            color: Colors.black,
+                            blurRadius: 4,
+                            offset: Offset(0, 1)),
+                      ]),
                 ),
               ),
             ],
@@ -436,8 +474,8 @@ class _NivelCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: selecionado
-          ? nivel.cor.withValues(alpha: 0.45)
-          : Colors.white.withValues(alpha: 0.07),
+          ? nivel.cor.withValues(alpha: 0.60)
+          : Colors.black.withValues(alpha: 0.75),
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
@@ -450,7 +488,8 @@ class _NivelCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: selecionado ? nivel.cor : Colors.white24,
+              color:
+                  selecionado ? nivel.cor : Colors.white.withValues(alpha: 0.60),
               width: selecionado ? 3 : 1,
             ),
           ),
@@ -460,7 +499,13 @@ class _NivelCard extends StatelessWidget {
               style: const TextStyle(
                   color: Colors.white,
                   fontSize: 15,
-                  fontWeight: FontWeight.w900),
+                  fontWeight: FontWeight.w900,
+                  shadows: [
+                    Shadow(
+                        color: Colors.black,
+                        blurRadius: 4,
+                        offset: Offset(0, 1)),
+                  ]),
             ),
           ),
         ),

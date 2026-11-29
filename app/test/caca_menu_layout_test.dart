@@ -103,7 +103,7 @@ void main() {
     Material cor(Key k) => tester.widget<Material>(find.descendant(
         of: find.byKey(k), matching: find.byType(Material)));
     final sel = cor(const Key('caca-tema-objetos'));
-    expect(sel.color, Categoria.objetos.cor.withValues(alpha: 0.35));
+    expect(sel.color, Categoria.objetos.cor.withValues(alpha: 0.60));
 
     final outros = [
       Categoria.animais,
@@ -114,7 +114,7 @@ void main() {
     ].map((c) => cor(Key('caca-tema-${c.name}')).color).toSet();
     // Todos os não-selecionados com exatamente a mesma cor.
     expect(outros.length, 1);
-    expect(outros.single, Colors.white.withValues(alpha: 0.07));
+    expect(outros.single, Colors.black.withValues(alpha: 0.75));
 
     // Resumo acompanha a escolha.
     expect(find.textContaining('Objetos · Fácil'), findsOneWidget);

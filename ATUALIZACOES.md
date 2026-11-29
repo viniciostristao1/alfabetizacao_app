@@ -2,6 +2,9 @@
 
 Mudanças visíveis para o usuário. Topo = mais recente.
 
+## v0.106.6 (2026-11-29)
+- **Menu do caça-palavras mais legível:** cartões de tema e nível agora têm fundo escuro semi-opaco com borda clara e texto branco com sombra — dá para ler Animais, Nomes, Futebol, Média e Difícil sobre a arte. O selecionado segue com borda na cor e fundo mais forte, e os rótulos "TEMA DAS PALAVRAS", "NÍVEL" e o resumo ganharam pílula escura.
+
 ## v0.106.5 (2026-11-28)
 - **Menu do caça-palavras com fundo ilustrado:** a tela de escolha de tema e nível agora tem a arte (planeta, foguete e turma) de fundo, com véu escuro para tudo continuar legível.
 

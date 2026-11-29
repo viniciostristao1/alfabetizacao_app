@@ -2,6 +2,9 @@
 
 Notas técnicas e decisões. Topo = mais recente.
 
+## 2026-11-29 — v0.106.6 (Contraste no menu do caça, T010)
+- **Causa:** `_TemaCard/_NivelCard` usavam `white 0.07 + white24` sobre `caca_fundo.png` com véu 0.35 — texto sumia nos clarões (Nomes/Futebol/Média/Difícil). Fix só em `caca_menu_screen.dart` (privado, sem vazar): não-selecionado `black 0.75 + white 0.60` + sombra preta no texto; selecionado `categoria/nivel.cor 0.60` (era 0.35/0.45) com borda 3 intacta; `_rotulo` e resumo com pílula `black 0.55 + white24` + sombra. Layout/alturas/rolagem intactos; `caca_menu_layout_test` atualizado (0.60/0.75). Suite 232/232. Versão `0.106.6+159`.
+
 ## 2026-11-28 — v0.106.5 (Fundo ilustrado no menu do caça, T009)
 - **Asset:** PNG original de 2.553.938 bytes (1870x841) via `git mv` para `app/assets/caca/caca_fundo.png` + linha no pubspec; sem redução nem conversão (decisão do usuário; proposta de downscale/JPEG segue pendente).
 - **Tela:** `Stack` no molde do Contas (`cover` + `errorBuilder` preto + véu preto 0.35, sem ajuste — legível); seleção/voltar/moedas/jogo/chaves/layout intactos (fill não muda constraints). Versão `0.106.5+158`.
