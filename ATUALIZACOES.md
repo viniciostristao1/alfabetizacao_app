@@ -2,6 +2,9 @@
 
 Mudanças visíveis para o usuário. Topo = mais recente.
 
+## v0.106.11 (2026-12-01)
+- **Espaço › Fácil com fundo em alta qualidade:** o fundo das palavras e frases do Fácil agora é o astronauta olhando a Terra, nítido e no formato da tela deitada.
+
 ## v0.106.10 (2026-12-01)
 - **Alimentos com fundo em alta qualidade nos 3 níveis:** o fundo das palavras e frases agora é a horta (Fácil), a fazenda (Médio) e a ordenha com trator e drone (Difícil), nítidas e no formato da tela deitada.
 

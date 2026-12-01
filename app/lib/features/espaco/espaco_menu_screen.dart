@@ -38,7 +38,7 @@ class _EspacoMenuScreenState extends State<EspacoMenuScreen> {
 
   void _abrirNivel(BuildContext context, Nivel nivel) async {
     final asset = switch (nivel) {
-      Nivel.facil => 'assets/espaco/espaco_facil.png',
+      Nivel.facil => 'assets/espaco/espaco_facil_hd.jpg',
       Nivel.media => 'assets/espaco/espaco_medio.png',
       Nivel.dificil => 'assets/espaco/espaco_dificil.png',
     };
