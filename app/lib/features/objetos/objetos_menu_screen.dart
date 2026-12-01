@@ -33,7 +33,8 @@ class _ObjetosMenuScreenState extends State<ObjetosMenuScreen> {
 
   void _abrirNivel(BuildContext context, Nivel nivel) async {
     final asset = switch (nivel) {
-      Nivel.facil => 'assets/objetos/objetos_facil.png',
+      // Fundo do Estudo (HD, 1672x751); o card do menu segue com objetos_facil.png.
+      Nivel.facil => 'assets/objetos/objetos_facil_hd.jpg',
       Nivel.media => 'assets/objetos/objetos_medio.png',
       Nivel.dificil => 'assets/objetos/objetos_dificil.png',
     };

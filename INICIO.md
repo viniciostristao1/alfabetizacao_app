@@ -18,6 +18,8 @@ gamificação (moedas/XP/nível). Offline. Meta futura: Play Store, como os apps
 > 3. registrar em [`APRENDIZADOS.md`](APRENDIZADOS.md) (técnico) e, se visível ao usuário,
 >    UMA LINHA em [`ATUALIZACOES.md`](ATUALIZACOES.md) (topo = mais recente); planos → [`IDEIAS.md`](IDEIAS.md).
 >
+> Imagens/fundos: ver [`IMAGENS.md`](IMAGENS.md) (e skills `adicionar-imagem`, `fundos-do-app`).
+>
 > Papéis dos docs: referência (`INICIO`) · **regras/como contribuir (`AGENTS.md`)** ·
 > mapa de padrões (`ARQUITETURA.md`) · técnico/gotchas (`APRENDIZADOS`) · changelog do
 > usuário (`ATUALIZACOES`) · futuro (`IDEIAS`).

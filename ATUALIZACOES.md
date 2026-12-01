@@ -2,6 +2,9 @@
 
 Mudanças visíveis para o usuário. Topo = mais recente.
 
+## v0.106.7 (2026-12-01)
+- **Objetos › Fácil com fundo em alta qualidade:** o fundo das palavras e frases do nível Fácil agora é a cena nova (casa aberta, escola, praça e rua), nítida e no formato da tela deitada. Os cards do menu continuam como estavam.
+
 ## v0.106.6 (2026-11-29)
 - **Menu do caça-palavras mais legível:** cartões de tema e nível agora têm fundo escuro semi-opaco com borda clara e texto branco com sombra — dá para ler Animais, Nomes, Futebol, Média e Difícil sobre a arte. O selecionado segue com borda na cor e fundo mais forte, e os rótulos "TEMA DAS PALAVRAS", "NÍVEL" e o resumo ganharam pílula escura.
 

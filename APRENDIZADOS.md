@@ -2,6 +2,11 @@
 
 Notas técnicas e decisões. Topo = mais recente.
 
+## 2026-12-01 — v0.106.7 (Fundo HD do Objetos › Fácil)
+- **Premissa corrigida:** palavras NÃO têm imagem (só texto); a imagem é por NÍVEL e vira `fundoImagem` do `EstudoScreen`. O upload (1870×841, 3,0 MB) era a cena do Fácil em HD, não a figura de uma palavra.
+- **Asset:** original movido por `git mv` p/ `docs/imagens_originais/` (+ linha na tabela); derivado = `assets/objetos/objetos_facil_hd.jpg` (1672×751, JPG 90, 592 KB; PNG sairia 2,4 MB). Só o fundo do Estudo usa o HD (`objetos_menu_screen.dart` `_abrirNivel`); o card do menu segue com `objetos_facil.png` (HD 2,2:1 seria cortado nas laterais no card ~1,3:1). Médio/Difícil aguardam imagens HD. Teste `objetos_facil_hd_test.dart`. Suite 234/234. Versão `0.106.7+160`.
+- **Novo:** `IMAGENS.md` (convenções) + skills `adicionar-imagem` e `fundos-do-app` em `.claude/skills/`.
+
 ## 2026-11-29 — v0.106.6 (Contraste no menu do caça, T010)
 - **Causa:** `_TemaCard/_NivelCard` usavam `white 0.07 + white24` sobre `caca_fundo.png` com véu 0.35 — texto sumia nos clarões (Nomes/Futebol/Média/Difícil). Fix só em `caca_menu_screen.dart` (privado, sem vazar): não-selecionado `black 0.75 + white 0.60` + sombra preta no texto; selecionado `categoria/nivel.cor 0.60` (era 0.35/0.45) com borda 3 intacta; `_rotulo` e resumo com pílula `black 0.55 + white24` + sombra. Layout/alturas/rolagem intactos; `caca_menu_layout_test` atualizado (0.60/0.75). Suite 232/232. Versão `0.106.6+159`.
 
