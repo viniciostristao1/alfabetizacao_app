@@ -10,7 +10,7 @@ Descoberto em 2026-12-01. Resumo curto; detalhes de categoria nova em `NOVA_CATE
   HD novo = sufixo `_hd` (ex.: `objetos_facil_hd.jpg`).
 - **Todo asset precisa estar no `app/pubspec.yaml`** (uma linha por arquivo) — senão não embarca.
 - **Original:** upload cai na RAIZ do repo (raiz não embarca). Mover com `git mv` para
-  `docs/imagens_originais/` + linha na tabela do README de lá. Nunca deixar cópia na raiz.
+  `docs/imagens_originais/` (fundo de nível → `fundos_hd_niveis/<categoria>_<nivel>_original.png`, nome claro; hash do upload anotado no README de lá) + linha na tabela. Nunca deixar cópia na raiz. Capturas de teste/antes-depois ficam em `docs/screenshots/<versao>/`.
 - **Peso:** fundo = JPG qualidade 90, largura ≤ 1672 (≈ 0,5–0,6 MB). PNG de 2–3 MB só se houver transparência.
 - **Teste:** ao ligar asset novo, teste que confere pubspec + arquivo + (widget) quem usa
   (molde: `test/objetos_facil_hd_test.dart`, `test/caca_fundo_asset_test.dart`).

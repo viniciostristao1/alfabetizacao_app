@@ -10,7 +10,7 @@ Ler antes: `IMAGENS.md` (convenções) e `AGENTS.md` (fluxo/versão).
 3. Comparar com os assets parecidos de `app/assets/` (pode ser versão HD de uma existente).
 4. Perguntar ao usuário (só o que faltar): onde entra (categoria/nível/tela), se substitui ou é nova, se o card do menu também muda.
 5. Gerar derivado: JPG q90, largura ≤ 1672 (PIL, LANCZOS) em `app/assets/<categoria>/`, nome `<categoria>_<nivel>[_hd].jpg`. Mostrar antes/depois de peso.
-6. `git mv` do original para `docs/imagens_originais/` + linha na tabela do README de lá. Raiz limpa.
+6. `git mv` do original para `docs/imagens_originais/` (fundo de nível: `fundos_hd_niveis/<categoria>_<nivel>_original.png`) + linha na tabela do README de lá (com o hash do upload). Raiz limpa. Capturas de verificação vão em `docs/screenshots/<versao>/`.
 7. Registrar no `app/pubspec.yaml`; ligar no código (menu → `fundoImagem`, ou Temas).
 8. Teste (molde `test/objetos_facil_hd_test.dart`), `flutter analyze lib/ test/` + `flutter test` (um por vez — VPS fraca), bump de versão (pubspec + `util/versao.dart`), ATUALIZACOES/APRENDIZADOS.
 9. Commit local. **Push/release só com "pode executar"**; no fim, link direto do .apk + nome, versão, arquitetura.
