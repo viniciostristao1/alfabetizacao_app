@@ -20,10 +20,10 @@ Descoberto em 2026-12-01. Resumo curto; detalhes de categoria nova em `NOVA_CATE
 |---|---|---|
 | Estudo (palavras/frases) | `fundoImagem` passado pelo menu da categoria | botão de fundo: preto/branco/bege escuro/bege claro/**Imagem**; Imagem = `BoxFit.cover` + véu preto 0.12; sem `fundoImagem` cai no preto |
 | Card do menu da categoria | `<cat>_facil/medio/dificil/temas.png` | `_CenaBotao` (`BoxFit.cover`) |
-| Fácil de Objetos (estudo) | `objetos_facil_hd.jpg` | `objetos_menu_screen.dart` `_abrirNivel` |
+| Fácil/Médio de Objetos (estudo) | `objetos_facil_hd.jpg`, `objetos_medio_hd.jpg` | `objetos_menu_screen.dart` `_abrirNivel` |
 | Temas (fases) | `<cat>_temas_foto.png` | `<cat>/temas_screen.dart` (`BoxFit.fill` + aspect) |
 | Animais | `habitat_*.jpg`, `mapa_animais.jpg`, `mapa_mundi.jpg` | `_fundoImagemHabitat()` |
 | Home / Contas / Caça / Coleções | `home_fundo`, `contas_fundo`, `caca_fundo`, `colecao_fundo` | cada tela, `cover` + véu |
 
 ## Pendências
-- Objetos Médio/Difícil (e demais categorias) ainda usam o recorte pequeno (~500 px) como fundo do Estudo.
+- Objetos Difícil (e demais categorias) ainda usam o recorte pequeno (~500 px) como fundo do Estudo.

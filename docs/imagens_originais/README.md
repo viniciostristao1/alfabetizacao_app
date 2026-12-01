@@ -20,6 +20,7 @@ Não são usadas diretamente pelo app — são a **fonte** para gerar os assets 
 | `file_0000000095dc820ead5ca74e8c45cd98.png` (1672×941) | `assets/colecao/colecao_fundo.png` | **Coleções** fundo (4 telas) |
 | `file_00000000ff68820e9e7731c40e35d12c.png` (1536×1024) | `assets/habitats/habitat_*.jpg` (6× 512×512) | **Animais** habitats com gutters removidos |
 | `file_00000000c048820eb88600e0ca76ccc5.png` (1870×841) | `assets/objetos/objetos_facil_hd.jpg` (1672×751, JPG 90) | **Objetos › Fácil** fundo do Estudo (HD) |
+| `file_000000002b30820e87d8c67241112ff9.png` (1869×842) | `assets/objetos/objetos_medio_hd.jpg` (1672×753, JPG 90) | **Objetos › Médio** fundo do Estudo (HD) |
 
 > Fluxo: original → recorte PIL em `app/assets/<feature>/` → declarado em `app/pubspec.yaml` → `Image.asset` com `BoxFit.cover` + véu `0.22`.
 > Não apague os originais — servem de backup para re-corte.

@@ -2,6 +2,9 @@
 
 Notas técnicas e decisões. Topo = mais recente.
 
+## 2026-12-01 — v0.106.8 (Fundo HD do Objetos › Médio)
+- Mesmo processo do Fácil: upload 1869×842 (2,8 MB) → `git mv` p/ `docs/imagens_originais/` → `assets/objetos/objetos_medio_hd.jpg` (1672×753, JPG 90) no pubspec e em `_abrirNivel` (`Nivel.media`); card do menu segue com `objetos_medio.png`. Teste ampliado p/ Médio. Falta só Difícil. Versão `0.106.8+161`.
+
 ## 2026-12-01 — v0.106.7 (Fundo HD do Objetos › Fácil)
 - **Premissa corrigida:** palavras NÃO têm imagem (só texto); a imagem é por NÍVEL e vira `fundoImagem` do `EstudoScreen`. O upload (1870×841, 3,0 MB) era a cena do Fácil em HD, não a figura de uma palavra.
 - **Asset:** original movido por `git mv` p/ `docs/imagens_originais/` (+ linha na tabela); derivado = `assets/objetos/objetos_facil_hd.jpg` (1672×751, JPG 90, 592 KB; PNG sairia 2,4 MB). Só o fundo do Estudo usa o HD (`objetos_menu_screen.dart` `_abrirNivel`); o card do menu segue com `objetos_facil.png` (HD 2,2:1 seria cortado nas laterais no card ~1,3:1). Médio/Difícil aguardam imagens HD. Teste `objetos_facil_hd_test.dart`. Suite 234/234. Versão `0.106.7+160`.

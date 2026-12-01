@@ -35,7 +35,7 @@ class _ObjetosMenuScreenState extends State<ObjetosMenuScreen> {
     final asset = switch (nivel) {
       // Fundo do Estudo (HD, 1672x751); o card do menu segue com objetos_facil.png.
       Nivel.facil => 'assets/objetos/objetos_facil_hd.jpg',
-      Nivel.media => 'assets/objetos/objetos_medio.png',
+      Nivel.media => 'assets/objetos/objetos_medio_hd.jpg',
       Nivel.dificil => 'assets/objetos/objetos_dificil.png',
     };
     await Navigator.of(context).push(
