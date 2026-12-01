@@ -22,6 +22,9 @@ Não são usadas diretamente pelo app — são a **fonte** para gerar os assets 
 | `file_00000000c048820eb88600e0ca76ccc5.png` (1870×841) | `assets/objetos/objetos_facil_hd.jpg` (1672×751, JPG 90) | **Objetos › Fácil** fundo do Estudo (HD) |
 | `file_000000002b30820e87d8c67241112ff9.png` (1869×842) | `assets/objetos/objetos_medio_hd.jpg` (1672×753, JPG 90) | **Objetos › Médio** fundo do Estudo (HD) |
 | `file_000000009c68820e927ddb516761f4a7.png` (1870×841) | `assets/objetos/objetos_dificil_hd.jpg` (1672×751, JPG 90) | **Objetos › Difícil** fundo do Estudo (HD) |
+| `file_0000000048b8820e9c738952343fe36e.png` (1870×841) | `assets/alimentos/alimentos_facil_hd.jpg` (1672×751, JPG 90) | **Alimentos › Fácil** fundo do Estudo (HD, horta) |
+| `file_00000000bdcc820ea04eccc046f787e4.png` (1870×841) | `assets/alimentos/alimentos_medio_hd.jpg` (1672×751, JPG 90) | **Alimentos › Médio** fundo do Estudo (HD, fazenda) |
+| `file_000000008dd4820e9658c14baa163938.png` (1870×841) | `assets/alimentos/alimentos_dificil_hd.jpg` (1672×751, JPG 90) | **Alimentos › Difícil** fundo do Estudo (HD, ordenha/trator) |
 
 > Fluxo: original → recorte PIL em `app/assets/<feature>/` → declarado em `app/pubspec.yaml` → `Image.asset` com `BoxFit.cover` + véu `0.22`.
 > Não apague os originais — servem de backup para re-corte.

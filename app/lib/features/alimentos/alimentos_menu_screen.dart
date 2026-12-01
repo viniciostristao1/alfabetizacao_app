@@ -45,9 +45,9 @@ class _AlimentosMenuScreenState extends State<AlimentosMenuScreen> {
   }
   /// Cena do nível tocado — vira o fundoImagem da EstudoScreen no modo imagem.
   String _assetNivel(Nivel nivel) => switch (nivel) {
-        Nivel.facil => 'assets/alimentos/alimentos_facil.png',
-        Nivel.media => 'assets/alimentos/alimentos_medio.png',
-        Nivel.dificil => 'assets/alimentos/alimentos_dificil.png',
+        Nivel.facil => 'assets/alimentos/alimentos_facil_hd.jpg',
+        Nivel.media => 'assets/alimentos/alimentos_medio_hd.jpg',
+        Nivel.dificil => 'assets/alimentos/alimentos_dificil_hd.jpg',
       };
 
   void _abrirTemas(BuildContext context) async {

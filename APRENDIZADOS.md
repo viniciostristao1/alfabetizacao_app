@@ -2,6 +2,9 @@
 
 Notas técnicas e decisões. Topo = mais recente.
 
+## 2026-12-01 — v0.106.10 (Fundo HD do Alimentos, 3 níveis)
+- Uploads 1870×841 (3,2 / 3,4 / 3,1 MB) = horta (Fácil), fazenda (Médio), ordenha+trator+drone (Difícil), mesmas cenas das atuais (conferido em montagem). `git mv` → `docs/imagens_originais/`; derivados `assets/alimentos/alimentos_{facil,medio,dificil}_hd.jpg` (1672×751, JPG 90) no pubspec e em `_abrirNivel`; cards do menu seguem com os PNG antigos. Teste `alimentos_hd_test.dart`. **Bug pego pela suíte:** `v0.106.10` (1 char a mais) estourou 0,35px o título da Home em 640x360 x1.3 (`caca_home_layout_test`) → versão da Home em `Flexible`+`FittedBox(scaleDown)`. Lição: ao passar de 1 p/ 2 dígitos no patch, rodar a suíte inteira. Versão `0.106.10+163`.
+
 ## 2026-12-01 — v0.106.9 (Fundo HD do Objetos › Difícil)
 - Mesmo processo: upload 1870×841 (2,6 MB) → `git mv` p/ `docs/imagens_originais/` → `assets/objetos/objetos_dificil_hd.jpg` (1672×751, JPG 90) no pubspec e em `_abrirNivel` (`Nivel.dificil`); card do menu segue com `objetos_dificil.png`. Teste cobre os 3 níveis. Objetos completo; demais categorias seguem com recorte pequeno. Versão `0.106.9+162`.
 

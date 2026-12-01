@@ -2,6 +2,9 @@
 
 Mudanças visíveis para o usuário. Topo = mais recente.
 
+## v0.106.10 (2026-12-01)
+- **Alimentos com fundo em alta qualidade nos 3 níveis:** o fundo das palavras e frases agora é a horta (Fácil), a fazenda (Médio) e a ordenha com trator e drone (Difícil), nítidas e no formato da tela deitada.
+
 ## v0.106.9 (2026-12-01)
 - **Objetos › Difícil com fundo em alta qualidade:** o fundo das palavras e frases do nível Difícil agora é a cena nova (hospital, supermercado, obra e rua). Os três níveis de Objetos (Fácil, Médio e Difícil) já têm fundo nítido.
 

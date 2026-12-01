@@ -103,14 +103,21 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Text('JOGO DO DAVI', overflow: TextOverflow.ellipsis),
             ),
             const SizedBox(width: 8),
-            Padding(
-              padding: const EdgeInsets.only(top: 3),
-              child: Text(
-                'v$kVersao',
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.white70,
+            // Flexible+FittedBox: versão com mais dígitos (v0.106.10) encolhe
+            // em vez de estourar o título em telas estreitas / fonte grande.
+            Flexible(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 3),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    'v$kVersao',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white70,
+                    ),
+                  ),
                 ),
               ),
             ),
