@@ -20,7 +20,7 @@ Descoberto em 2026-12-01. Resumo curto; detalhes de categoria nova em `NOVA_CATE
 |---|---|---|
 | Estudo (palavras/frases) | `fundoImagem` passado pelo menu da categoria | botão de fundo: preto/branco/bege escuro/bege claro/**Imagem**; Imagem = `BoxFit.cover` + véu preto 0.12; sem `fundoImagem` cai no preto |
 | Card do menu da categoria | `<cat>_facil/medio/dificil/temas.png` | `_CenaBotao` (`BoxFit.cover`) |
-| Espaço Fácil (estudo) | `espaco_facil_hd.jpg` | `espaco_menu_screen.dart` `_abrirNivel` |
+| Espaço Fácil/Médio/Difícil (estudo) | `espaco_facil_hd.jpg`, `espaco_medio_hd.jpg`, `espaco_dificil_hd.jpg` | `espaco_menu_screen.dart` `_abrirNivel` |
 | Alimentos Fácil/Médio/Difícil (estudo) | `alimentos_facil_hd.jpg`, `alimentos_medio_hd.jpg`, `alimentos_dificil_hd.jpg` | `alimentos_menu_screen.dart` `_abrirNivel` |
 | Fácil/Médio/Difícil de Objetos (estudo) | `objetos_facil_hd.jpg`, `objetos_medio_hd.jpg`, `objetos_dificil_hd.jpg` | `objetos_menu_screen.dart` `_abrirNivel` |
 | Temas (fases) | `<cat>_temas_foto.png` | `<cat>/temas_screen.dart` (`BoxFit.fill` + aspect) |
@@ -28,4 +28,4 @@ Descoberto em 2026-12-01. Resumo curto; detalhes de categoria nova em `NOVA_CATE
 | Home / Contas / Caça / Coleções | `home_fundo`, `contas_fundo`, `caca_fundo`, `colecao_fundo` | cada tela, `cover` + véu |
 
 ## Pendências
-- Espaço Médio/Difícil, Nomes e Futebol ainda usam o recorte pequeno (~500 px) como fundo do Estudo.
+- Nomes e Futebol ainda usam o recorte pequeno (~500 px) como fundo do Estudo.

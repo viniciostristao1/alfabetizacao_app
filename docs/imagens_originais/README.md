@@ -26,6 +26,8 @@ Não são usadas diretamente pelo app — são a **fonte** para gerar os assets 
 | `file_00000000bdcc820ea04eccc046f787e4.png` (1870×841) | `assets/alimentos/alimentos_medio_hd.jpg` (1672×751, JPG 90) | **Alimentos › Médio** fundo do Estudo (HD, fazenda) |
 | `file_000000008dd4820e9658c14baa163938.png` (1870×841) | `assets/alimentos/alimentos_dificil_hd.jpg` (1672×751, JPG 90) | **Alimentos › Difícil** fundo do Estudo (HD, ordenha/trator) |
 | `file_00000000bef0820ea335a5def82514f4.png` (1881×836) | `assets/espaco/espaco_facil_hd.jpg` (1672×743, JPG 90) | **Espaço › Fácil** fundo do Estudo (HD, astronauta) |
+| `file_00000000fea0820e911df7e55df6ad8a.png` (1870×841) | `assets/espaco/espaco_medio_hd.jpg` (1672×751, JPG 90) | **Espaço › Médio** fundo do Estudo (HD, foguete e planetas) |
+| `file_0000000084bc820e9c67296645fd6f2d.png` (1869×842) | `assets/espaco/espaco_dificil_hd.jpg` (1672×753, JPG 90) | **Espaço › Difícil** fundo do Estudo (HD, robô e antena) |
 
 > Fluxo: original → recorte PIL em `app/assets/<feature>/` → declarado em `app/pubspec.yaml` → `Image.asset` com `BoxFit.cover` + véu `0.22`.
 > Não apague os originais — servem de backup para re-corte.

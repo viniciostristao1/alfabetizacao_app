@@ -2,6 +2,9 @@
 
 Notas técnicas e decisões. Topo = mais recente.
 
+## 2026-12-01 — v0.106.12 (Fundo HD do Espaço › Médio e Difícil)
+- Uploads 1870×841 / 1869×842 (2,3 / 2,5 MB) = foguete+planetas (Médio) e robô+antena (Difícil), mesmas cenas das atuais. `git mv` → `docs/imagens_originais/`; derivados `espaco_{medio,dificil}_hd.jpg` (1672×~751, JPG 90) no pubspec e em `_abrirNivel`; cards seguem com os PNG antigos. `espaco_hd_test.dart` cobre os 3 níveis. Faltam Nomes e Futebol. Versão `0.106.12+165`.
+
 ## 2026-12-01 — v0.106.11 (Fundo HD do Espaço › Fácil)
 - Upload 1881×836 (2,5 MB) = astronauta olhando a Terra, mesma cena da atual. `git mv` → `docs/imagens_originais/`; derivado `assets/espaco/espaco_facil_hd.jpg` (1672×743, JPG 90) no pubspec e em `_abrirNivel`; card do menu segue com `espaco_facil.png`. Teste `espaco_hd_test.dart`. Faltam Espaço Médio/Difícil, Nomes e Futebol. Versão `0.106.11+164`.
 

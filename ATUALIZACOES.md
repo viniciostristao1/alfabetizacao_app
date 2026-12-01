@@ -2,6 +2,9 @@
 
 Mudanças visíveis para o usuário. Topo = mais recente.
 
+## v0.106.12 (2026-12-01)
+- **Espaço › Médio e Difícil com fundo em alta qualidade:** foguete e planetas (Médio) e o robô com a antena de rádio (Difícil), nítidos e no formato da tela deitada. Os três níveis do Espaço já têm fundo HD.
+
 ## v0.106.11 (2026-12-01)
 - **Espaço › Fácil com fundo em alta qualidade:** o fundo das palavras e frases do Fácil agora é o astronauta olhando a Terra, nítido e no formato da tela deitada.
 
