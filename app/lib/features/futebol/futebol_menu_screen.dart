@@ -40,7 +40,7 @@ class _FutebolMenuScreenState extends State<FutebolMenuScreen> {
 
   void _abrirNivel(BuildContext context, Nivel nivel) async {
     final asset = switch (nivel) {
-      Nivel.facil => 'assets/futebol/futebol_facil.png',
+      Nivel.facil => 'assets/futebol/futebol_facil_hd.jpg',
       Nivel.media => 'assets/futebol/futebol_medio.png',
       Nivel.dificil => 'assets/futebol/futebol_dificil.png',
     };

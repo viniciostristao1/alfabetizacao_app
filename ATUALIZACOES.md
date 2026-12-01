@@ -2,6 +2,9 @@
 
 Mudanças visíveis para o usuário. Topo = mais recente.
 
+## v0.106.13 (2026-12-01)
+- **Futebol › Fácil com fundo em alta qualidade:** o fundo das palavras e frases do Fácil agora é a pelada no campinho, nítida e no formato da tela deitada.
+
 ## v0.106.12 (2026-12-01)
 - **Espaço › Médio e Difícil com fundo em alta qualidade:** foguete e planetas (Médio) e o robô com a antena de rádio (Difícil), nítidos e no formato da tela deitada. Os três níveis do Espaço já têm fundo HD.
 

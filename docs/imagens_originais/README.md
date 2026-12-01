@@ -28,6 +28,7 @@ Não são usadas diretamente pelo app — são a **fonte** para gerar os assets 
 | `file_00000000bef0820ea335a5def82514f4.png` (1881×836) | `assets/espaco/espaco_facil_hd.jpg` (1672×743, JPG 90) | **Espaço › Fácil** fundo do Estudo (HD, astronauta) |
 | `file_00000000fea0820e911df7e55df6ad8a.png` (1870×841) | `assets/espaco/espaco_medio_hd.jpg` (1672×751, JPG 90) | **Espaço › Médio** fundo do Estudo (HD, foguete e planetas) |
 | `file_0000000084bc820e9c67296645fd6f2d.png` (1869×842) | `assets/espaco/espaco_dificil_hd.jpg` (1672×753, JPG 90) | **Espaço › Difícil** fundo do Estudo (HD, robô e antena) |
+| `file_000000001bc8820ebfc7f5b91f124a1c.png` (1869×842) | `assets/futebol/futebol_facil_hd.jpg` (1672×753, JPG 90) | **Futebol › Fácil** fundo do Estudo (HD, pelada) |
 
 > Fluxo: original → recorte PIL em `app/assets/<feature>/` → declarado em `app/pubspec.yaml` → `Image.asset` com `BoxFit.cover` + véu `0.22`.
 > Não apague os originais — servem de backup para re-corte.

@@ -2,6 +2,9 @@
 
 Notas técnicas e decisões. Topo = mais recente.
 
+## 2026-12-01 — v0.106.13 (Fundo HD do Futebol › Fácil)
+- Upload 1869×842 (2,8 MB) = pelada no campinho, mesma cena da atual (530×498). `git mv` → `docs/imagens_originais/`; derivado `futebol_facil_hd.jpg` (1672×753, JPG 90) no pubspec e em `_abrirNivel`; card segue com `futebol_facil.png`. Teste `futebol_hd_test.dart`. Faltam Futebol Médio/Difícil e Nomes. Versão `0.106.13+166`.
+
 ## 2026-12-01 — v0.106.12 (Fundo HD do Espaço › Médio e Difícil)
 - Uploads 1870×841 / 1869×842 (2,3 / 2,5 MB) = foguete+planetas (Médio) e robô+antena (Difícil), mesmas cenas das atuais. `git mv` → `docs/imagens_originais/`; derivados `espaco_{medio,dificil}_hd.jpg` (1672×~751, JPG 90) no pubspec e em `_abrirNivel`; cards seguem com os PNG antigos. `espaco_hd_test.dart` cobre os 3 níveis. Faltam Nomes e Futebol. Versão `0.106.12+165`.
 
