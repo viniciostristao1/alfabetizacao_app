@@ -2,6 +2,9 @@
 
 Mudanças visíveis para o usuário. Topo = mais recente.
 
+## v0.106.9 (2026-12-01)
+- **Objetos › Difícil com fundo em alta qualidade:** o fundo das palavras e frases do nível Difícil agora é a cena nova (hospital, supermercado, obra e rua). Os três níveis de Objetos (Fácil, Médio e Difícil) já têm fundo nítido.
+
 ## v0.106.8 (2026-12-01)
 - **Objetos › Médio com fundo em alta qualidade:** o fundo das palavras e frases do nível Médio agora é a cena nova (prédios, padaria e rua), nítida e no formato da tela deitada.
 

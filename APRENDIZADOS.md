@@ -2,6 +2,9 @@
 
 Notas técnicas e decisões. Topo = mais recente.
 
+## 2026-12-01 — v0.106.9 (Fundo HD do Objetos › Difícil)
+- Mesmo processo: upload 1870×841 (2,6 MB) → `git mv` p/ `docs/imagens_originais/` → `assets/objetos/objetos_dificil_hd.jpg` (1672×751, JPG 90) no pubspec e em `_abrirNivel` (`Nivel.dificil`); card do menu segue com `objetos_dificil.png`. Teste cobre os 3 níveis. Objetos completo; demais categorias seguem com recorte pequeno. Versão `0.106.9+162`.
+
 ## 2026-12-01 — v0.106.8 (Fundo HD do Objetos › Médio)
 - Mesmo processo do Fácil: upload 1869×842 (2,8 MB) → `git mv` p/ `docs/imagens_originais/` → `assets/objetos/objetos_medio_hd.jpg` (1672×753, JPG 90) no pubspec e em `_abrirNivel` (`Nivel.media`); card do menu segue com `objetos_medio.png`. Teste ampliado p/ Médio. Falta só Difícil. Versão `0.106.8+161`.
 
