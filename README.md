@@ -1,10 +1,11 @@
 # Primeiras Palavras
 
-App Flutter para uma criança **aprender a ler**: escolhe um tema (Animais, Objetos, Alimentos,
-Nomes) e um nível por sílabas (Fácil/Média/Difícil), e lê palavras grandes numa tela em paisagem.
-Tema escuro. Offline. MVP só com texto (áudio, figura, microfone e gamificação vêm depois).
+App Flutter para uma criança **aprender a ler**: 11 categorias (Animais, Objetos, Alimentos, Nomes,
+Espaço, Contas, Escrever, Historinhas, Jogo da Velha, Futebol, Caça-Palavras), níveis por sílabas
+(Fácil/Média/Difícil), palavras grandes em tela deitada, áudio (voz e microfone) e moedas/XP.
+Tema escuro. Offline. Estado atual e detalhes: `AGENTS.md` §7–§8.
 
-**Comece por [`INICIO.md`](INICIO.md)** · regras em [`AGENTS.md`](AGENTS.md) · padrões em
+**Comece por [`AGENTS.md`](AGENTS.md)** (regras, estado atual e referência do app) · padrões em
 [`ARQUITETURA.md`](ARQUITETURA.md) · imagens/fundos em [`IMAGENS.md`](IMAGENS.md) · futuro em [`IDEIAS.md`](IDEIAS.md).
 
 ## Rodar / verificar

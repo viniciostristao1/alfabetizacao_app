@@ -1,27 +1,40 @@
-# AGENTS.md — como contribuir em Primeiras Palavras (guia p/ IA e pessoas)
+# AGENTS.md — Primeiras Palavras / JOGO DO DAVI (porta de entrada: regras + estado + referência)
 
-Fluxo de trabalho para qualquer agente (ou pessoa) melhorar o app. O repositório é
-**self-contained**: tudo que você precisa está aqui.
+**Este é o ÚNICO arquivo de entrada do projeto** (o antigo `INICIO.md` foi fundido aqui em
+2026-12-02 — entradas antigas da ponte e do histórico que citam `INICIO.md` falam deste arquivo).
+O repositório é **self-contained**: tudo que você precisa está aqui. O `CLAUDE.md` da raiz só
+aponta para cá.
+
+App **Flutter** para uma **criança aprender a ler**: bem simples, tema **escuro**, offline.
+Mapa deste arquivo: §0 ordem de leitura · §1 regras de ouro · §2 código · §3 verificação ·
+§4 versão/release · §5 Definition of Done · §6 ponte com a Muse · **§7 estado atual** ·
+**§8 o app (referência)**.
 
 ## 0. Ordem de leitura (sempre)
-1. [`INICIO.md`](INICIO.md) — o que é o app, estado atual, estrutura.
-2. **Este `AGENTS.md`** — regras e fluxo.
-3. [`ARQUITETURA.md`](ARQUITETURA.md) — padrões (como adicionar tela/palavra/subcategoria).
-4. [`NOVA_CATEGORIA.md`](NOVA_CATEGORIA.md) — **processo fechado p/ criar categoria
+1. **Este `AGENTS.md` inteiro** (§0–§8) — regras, estado atual (§7) e o que é o app (§8).
+2. **Ao abrir a sessão: `scripts/ponte.sh ler`** e conferir com `git log` (§6) — a ponte é a única
+   memória entre sessões.
+3. [`.claude/skills/`](.claude/skills/) — **ler a descrição das 4 skills antes de agir**
+   (`publicar-davi`, `ponte-muse`, `adicionar-imagem`, `fundos-do-app`).
+4. [`ARQUITETURA.md`](ARQUITETURA.md) — padrões (como adicionar tela/palavra/subcategoria).
+5. [`NOVA_CATEGORIA.md`](NOVA_CATEGORIA.md) — **processo fechado p/ criar categoria
    completa de palavras** (Fácil/Médio/Difícil + Temas + Selecionar + Coleção). Ler INTEIRO
    antes de qualquer pedido de "cria a categoria X". Categoria de **Contas/matemática**
    → [`NOVA_CONTA.md`](NOVA_CONTA.md) (molde Multiplicação).
-5. [`.claude/skills/`](.claude/skills/) — **ler a descrição das 4 skills antes de agir** (`publicar-davi`,
-   `ponte-muse`, `adicionar-imagem`, `fundos-do-app`) e **rodar `scripts/ponte.sh ler`** ao abrir a sessão.
 6. [`IMAGENS.md`](IMAGENS.md) — **toda tarefa que envolva imagem/fundo** (upload novo na raiz do
    repo, "troca o fundo de X", "coloquei uma imagem"). Convenções de pastas/nomes/pubspec/peso e
-   tabela de cada fundo. Skills do projeto (`.claude/skills/`): **`adicionar-imagem`** (integrar
-   upload: identificar, JPG 90 ≤1672 px, `git mv` do original, pubspec, teste) e **`fundos-do-app`**
+   tabela de cada fundo. Skills: **`adicionar-imagem`** (integrar upload: identificar, JPG 90
+   ≤1672 px, `git mv` do original, pubspec, teste; usa `scripts/imagem_hd.py`) e **`fundos-do-app`**
    (onde cada fundo é definido e como trocar). Palavras NÃO têm imagem — a imagem é do nível/tela.
 7. [`APRENDIZADOS.md`](APRENDIZADOS.md) — gotchas técnicos.
 8. [`PROTOCOLO_VPS.md`](PROTOCOLO_VPS.md) — antes de rodar `analyze`/`test`: 1 comando
    por vez, fundo + log, sem build local (a VPS já derrubou sessão por OOM).
 9. O código da feature que vai tocar (`app/lib/features/<feature>/`).
+
+**Papéis dos docs:** `AGENTS.md` (regras + estado + referência) · `ARQUITETURA` (padrões) ·
+`NOVA_CATEGORIA`/`NOVA_CONTA` (processos fechados) · `IMAGENS` (imagens/fundos) ·
+`APRENDIZADOS` (técnico/gotchas, topo = mais recente) · `ATUALIZACOES` (changelog do usuário) ·
+`IDEIAS` (futuro) · `PROTOCOLO_VPS` (como rodar na VPS).
 
 ## 1. Regras de ouro (NÃO violar)
 - **Projeto isolado.** Só `/root/alfabetizacao_app/`. NUNCA tocar em `/root/trading*`,
@@ -57,10 +70,12 @@ Fluxo de trabalho para qualquer agente (ou pessoa) melhorar o app. O repositóri
 
 ## 3. Verificação local (obrigatória — as "conferências", ver `PROTOCOLO_VPS.md`)
 ```bash
+free -h                                        # ~2 GB livres; nada de dart/flutter/gradle rodando
 cd /root/alfabetizacao_app/app
 /root/flutter/bin/flutter analyze lib/ test/   # tem de dar "No issues found!"
-/root/flutter/bin/flutter test                 # tem de passar (suíte verde)
+/root/flutter/bin/flutter test --concurrency=1 # tem de passar (suíte INTEIRA verde)
 ```
+**Um comando `flutter` por vez** (nunca em paralelo); em sessão longa, em segundo plano com log.
 Rodar como root só emite um aviso; funciona. **Não** rode `flutter build apk` (memória/tempo).
 
 ## 4. Fluxo de versão/release
@@ -94,6 +109,7 @@ Rodar como root só emite um aviso; funciona. **Não** rode `flutter build apk` 
 - [ ] Se mexeu em imagem/fundo: seguiu `IMAGENS.md` (original em `docs/imagens_originais/`, derivado JPG 90 no pubspec, raiz do repo limpa, teste do asset).
 - [ ] Versão subida (`pubspec.yaml` + `versao.dart`) se a mudança é visível.
 - [ ] 1 linha em `ATUALIZACOES.md` (se visível) + nota em `APRENDIZADOS.md`.
+- [ ] **§7 "Estado atual" deste arquivo atualizado** (versão, nº de testes, pendências, data) — foi o que deixou o antigo INICIO.md em v0.102.0 quando o app já ia em v0.106.
 
 ## 6. Ponte com a Muse (Drive)
 
@@ -120,3 +136,59 @@ fim dela e conferir com `git log`.
 (g) **Ferramenta:** `scripts/ponte.sh ler|cabecalho|anexar` (skill `ponte-muse`) faz os passos
 (b) e a conferencia (c) automaticamente (baixa de novo, backup em /tmp, so no fim, sha256).
 Nao editar o arquivo do Drive de outro jeito.
+
+## 7. Estado atual (atualizar a cada versão — item do §5)
+
+**Atualizado em 2026-12-02 · versão `0.106.13+166`** (pubspec + `kVersao` iguais) · `flutter analyze
+lib/ test/` limpo · **253 testes** (37 arquivos em `app/test/`).
+- **Publicado:** release `v0.106.13` (APK universal, link perene no §4). Último commit de
+  tooling/docs sem versão nova: ferramentas (`scripts/ponte.sh`, `scripts/imagem_hd.py`), skills e
+  teste genérico dos fundos HD.
+- **Fundos HD por nível (JPG 90, 1672 px, `*_hd.jpg`) já integrados:** Objetos (Fácil/Médio/Difícil),
+  Alimentos (3), Espaço (3), Futebol Fácil. **Faltam:** Nomes (3 níveis) e Futebol Médio/Difícil
+  (aguardam imagens do usuário). Tabela completa e pendências → `IMAGENS.md`.
+- **Decisão em aberto (pergunta ao usuário desde a ponte T009):** converter `caca_fundo.png`,
+  `contas_fundo`, `home_fundo`, `colecao_fundo` (PNG de 2–3 MB) para JPG 90 (~−8 MB no APK).
+- **Ponte com a Muse:** última entrada T012 (próxima livre T013) — confirme com `scripts/ponte.sh ler`.
+- **Para o usuário testar:** APK v0.106.13 no aparelho (HD de Objetos, Alimentos, Espaço, Futebol Fácil).
+
+## 8. O app — referência
+
+**Fluxo:** Home com **11 categorias** (`Categoria` em `models/categoria.dart`: Animais, Objetos,
+Alimentos, Nomes, Espaço, Contas, Escrever, Historinhas, Jogo da Velha, Futebol, Caça-Palavras;
+emoji/cor são só apoio visual) → nível/modo conforme a categoria → telas de jogo em **paisagem**
+e de leitura, botões embaixo. Níveis de palavras: Fácil (1–2 sílabas) · Média (3) · Difícil (4).
+Com áudio (TTS `flutter_tts` + Modo Microfone `speech_to_text`, tolerância configurável) e
+gamificação (moedas/XP/nível via `services/progresso_repository.dart` + `shared_preferences`).
+Meta futura: Play Store (ver §4.5 e `IDEIAS.md`).
+
+**Princípios (não violar):** (1) **simples pra criança** — poucos toques, texto grande, tema escuro;
+(2) **offline** — 100% local, sem login/nuvem; (3) **sem frustrar** — erro nunca trava (3 tentativas +
+o app fala a palavra); (4) **dados curados** — palavras/sílabas revisadas à mão em `banco_palavras.dart`.
+
+**Técnico:** Flutter **3.44.7** em `/root/flutter` · estado **Riverpod** + **shared_preferences** ·
+arquitetura **feature-based** (`app/lib/features/<feature>/`) · pacote Android
+**`com.vinyapps.alfabetizacao`**, nome de exibição **"Primeiras Palavras"** (app do usuário: "JOGO DO DAVI") ·
+palavra em **CAIXA ALTA** · assinatura estável (`app/android/app/debug.keystore` versionado —
+**NÃO apagar/trocar**: trocar quebra o update por cima) · ícone em `app/assets/icon/`.
+
+**Estrutura do código (`app/lib/`)** — padrões de "como adicionar" → `ARQUITETURA.md`:
+- `models/` — `categoria.dart` (enums `Categoria` e `Nivel`), `palavra.dart` (sílabas, `texto`,
+  `nivelSilabas`, `sub`, `habitat`, `textoOverride`), `habitat.dart`, `regiao.dart`, `tema.dart` e os
+  temas por categoria (`alimentos_tema`, `espaco_tema`, `nomes_tema`, `futebol_posicao`),
+  `conta.dart`, `livro.dart`, `estudo_opcoes.dart` (`FundoTela`, `CorCaneta`), modos de jogo/leitura.
+- `services/` — `banco_palavras.dart` (lista curada + `palavrasDe`/`contarPalavras`/`palavrasDoHabitat`),
+  `banco_frases.dart` (frases; cada palavra nova exige uma — ver ARQUITETURA), `banco_historinhas.dart`,
+  `progresso_*.dart` (moedas/XP/fases), `config_*.dart` (preferências), voz/fala/reconhecimento,
+  geradores (contas, grade do caça-palavras).
+- `theme/` — `app_colors.dart` (tokens do tema escuro), `app_theme.dart` (`buildAppTheme`).
+- `util/` — `versao.dart` (`kVersao`).
+- `features/` — `home/`, `estudo/` (paisagem: palavra/frase + fundo + caneta), uma pasta por categoria
+  (`objetos`, `alimentos`, `nomes`, `espaco`, `futebol`, `contas`, `escrever`, `historinhas`,
+  `jogo_da_velha`, `caca_palavras`, `habitat` = mapa de habitats dos Animais, `mapa_mundi`) e de
+  apoio (`selecao`, `colecao`, `config`).
+- `main.dart` — trava retrato global; telas de jogo giram p/ paisagem e restauram ao sair.
+
+**Ambiente:** VPS ~1 vCPU e pouca RAM (3,8 GB) — OK para codar/`analyze`/`test` (ver
+`PROTOCOLO_VPS.md`); **o APK sai na nuvem** via CI (`.github/workflows/build-apk.yml` → `ci-latest`).
+O repo é **público** por causa da cota de Actions no plano grátis.

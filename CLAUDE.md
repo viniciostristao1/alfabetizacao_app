@@ -3,7 +3,7 @@
 Carregado automaticamente em toda sessão do Claude Code neste repo. Curto de propósito: as regras
 vivem em `AGENTS.md` (não duplique aqui).
 
-1. **Ler `INICIO.md` e `AGENTS.md` (§0 a §6) antes de agir** — inclusive a ponte com a Muse (§6).
+1. **Ler o `AGENTS.md` inteiro (§0 a §8) antes de agir** — é o único arquivo de entrada (regras, ponte com a Muse §6, estado atual §7, referência do app §8).
 2. **Ao abrir a sessão:** `scripts/ponte.sh ler` e conferir com `git log` (a ponte é a única memória entre sessões).
 3. **Use as skills do projeto** (`.claude/skills/`): `publicar-davi`, `ponte-muse`,
    `adicionar-imagem`, `fundos-do-app`. Imagem nova no repo → `IMAGENS.md` + `scripts/imagem_hd.py`.
