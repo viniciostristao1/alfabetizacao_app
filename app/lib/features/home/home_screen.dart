@@ -279,8 +279,9 @@ class _CategoriaCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Semitransparente como os cards do Caça-Palavras: o fundo da Home aparece.
     return Material(
-      color: AppColors.surface,
+      color: Colors.black.withValues(alpha: 0.75),
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),

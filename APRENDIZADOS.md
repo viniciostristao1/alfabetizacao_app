@@ -6,6 +6,9 @@ Notas técnicas e decisões. Topo = mais recente.
 - Havia 3 arquivos de entrada (`CLAUDE.md`, `AGENTS.md`, `INICIO.md`) com regras repetidas, e o "Estado atual" do `INICIO.md` parou em v0.102.0/138 testes enquanto o app ia em v0.106.13/253 — confundia quem lia. Agora **`AGENTS.md` é o único arquivo de entrada**: §0–§6 regras (numeração mantida, as skills e docs citam §2/§4/§5/§6), **§7 Estado atual**, **§8 O app (referência)**. `INICIO.md` removido (`git rm`); `CLAUDE.md` só aponta para o AGENTS; `README.md` (que ainda dizia "MVP só com texto, 4 temas") corrigido.
 - **Regra para não repetir:** §7 é item do Definition of Done (§5) — atualizar versão/testes/pendências a cada versão. Entradas antigas da ponte e deste arquivo que citam `INICIO.md` referem-se ao conteúdo que hoje está no AGENTS.md.
 
+## 2026-12-02 — v0.106.15 (Home: cards semitransparentes)
+- `_CategoriaCard` (home_screen.dart): `Material(color: AppColors.surface)` opaco → `Colors.black.withValues(alpha: 0.75)`, o mesmo valor dos `_TemaCard`/`_NivelCard` não selecionados do Caça-Palavras. Borda colorida (alpha 0.55) e véu do fundo (0.22) intactos. Sem mudança de layout. Versão `0.106.15+168`.
+
 ## 2026-12-02 — v0.106.14 (Fundo HD do Futebol › Médio e Difícil)
 - Upload 1672×941 (2,8 MB, proporção 1,78:1 — mais "alta" que os outros fundos, ~2,2:1; o Estudo usa `BoxFit.cover`, então só corta um pouco em cima/embaixo) = estádio ao pôr do sol com torcida de costas. Já veio ≤1672 px, então o JPG 90 (618 KB) não redimensionou. `git mv` → `docs/imagens_originais/fundos_hd_niveis/futebol_medio_original.png`; derivado `futebol_medio_hd.jpg` no pubspec e em `_abrirNivel`; card segue com `futebol_medio.png`. `futebol_hd_test.dart` cobre os 3 níveis. Difícil (mesmo dia, mesma versão): upload 1672×941 = estádio moderno iluminado com bandeiras, `futebol_dificil_hd.jpg`, mesmo fluxo. Os 3 níveis do Futebol têm HD; falta Nomes. Versão `0.106.14+167`.
 

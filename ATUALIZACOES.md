@@ -2,6 +2,9 @@
 
 Mudanças visíveis para o usuário. Topo = mais recente.
 
+## v0.106.15 (2026-12-02)
+- **Home com botões semitransparentes:** os cards das categorias na tela inicial agora são escuros e semitransparentes, como no Caça-Palavras, deixando o fundo do espaço aparecer por trás.
+
 ## v0.106.14 (2026-12-02)
 - **Futebol › Médio e Difícil com fundo em alta qualidade:** o Médio agora tem o estádio cheio ao pôr do sol, com a torcida de costas, e o Difícil o estádio grande iluminado com as bandeiras da torcida, nítidos e no formato da tela deitada. Os três níveis do Futebol já têm fundo HD.
 

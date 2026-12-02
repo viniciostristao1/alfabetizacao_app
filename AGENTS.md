@@ -139,7 +139,7 @@ Nao editar o arquivo do Drive de outro jeito.
 
 ## 7. Estado atual (atualizar a cada versão — item do §5)
 
-**Atualizado em 2026-12-02 · versão `0.106.14+167`** (pubspec + `kVersao` iguais) · `flutter analyze
+**Atualizado em 2026-12-02 · versão `0.106.15+168`** (pubspec + `kVersao` iguais) · `flutter analyze
 lib/ test/` limpo · **257 testes** (37 arquivos em `app/test/`).
 - **Publicado:** release `v0.106.14` (APK universal, link perene no §4). Último commit de
   tooling/docs sem versão nova: ferramentas (`scripts/ponte.sh`, `scripts/imagem_hd.py`), skills e
