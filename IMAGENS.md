@@ -12,8 +12,8 @@ Descoberto em 2026-12-01. Resumo curto; detalhes de categoria nova em `NOVA_CATE
 - **Original:** upload cai na RAIZ do repo (raiz não embarca). Mover com `git mv` para
   `docs/imagens_originais/` (fundo de nível → `fundos_hd_niveis/<categoria>_<nivel>_original.png`, nome claro; hash do upload anotado no README de lá) + linha na tabela. Nunca deixar cópia na raiz. Capturas de teste/antes-depois ficam em `docs/screenshots/<versao>/`.
 - **Peso:** fundo = JPG qualidade 90, largura ≤ 1672 (≈ 0,5–0,6 MB). PNG de 2–3 MB só se houver transparência.
-- **Teste:** ao ligar asset novo, teste que confere pubspec + arquivo + (widget) quem usa
-  (molde: `test/objetos_facil_hd_test.dart`, `test/caca_fundo_asset_test.dart`).
+- **Integrar upload de fundo de nível: `python3 scripts/imagem_hd.py <upload> <categoria> <nivel>`** (skill `adicionar-imagem`) — faz git mv do original, JPG 90/1672 px, pubspec, README e o `Nivel.X` do menu.
+- **Teste:** `test/fundos_hd_assets_test.dart` é genérico (todo `*_hd.jpg`: no pubspec, ≤ 1 MB, ≤ 1672 px, usado em `lib/`); por nível, só o teste de widget (molde `test/espaco_hd_test.dart`).
 
 ## Como cada fundo é escolhido
 | Onde | Arquivo/origem | Escolha |

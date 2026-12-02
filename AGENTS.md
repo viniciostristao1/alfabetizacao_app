@@ -11,15 +11,17 @@ Fluxo de trabalho para qualquer agente (ou pessoa) melhorar o app. O repositóri
    completa de palavras** (Fácil/Médio/Difícil + Temas + Selecionar + Coleção). Ler INTEIRO
    antes de qualquer pedido de "cria a categoria X". Categoria de **Contas/matemática**
    → [`NOVA_CONTA.md`](NOVA_CONTA.md) (molde Multiplicação).
-5. [`IMAGENS.md`](IMAGENS.md) — **toda tarefa que envolva imagem/fundo** (upload novo na raiz do
+5. [`.claude/skills/`](.claude/skills/) — **ler a descrição das 4 skills antes de agir** (`publicar-davi`,
+   `ponte-muse`, `adicionar-imagem`, `fundos-do-app`) e **rodar `scripts/ponte.sh ler`** ao abrir a sessão.
+6. [`IMAGENS.md`](IMAGENS.md) — **toda tarefa que envolva imagem/fundo** (upload novo na raiz do
    repo, "troca o fundo de X", "coloquei uma imagem"). Convenções de pastas/nomes/pubspec/peso e
    tabela de cada fundo. Skills do projeto (`.claude/skills/`): **`adicionar-imagem`** (integrar
    upload: identificar, JPG 90 ≤1672 px, `git mv` do original, pubspec, teste) e **`fundos-do-app`**
    (onde cada fundo é definido e como trocar). Palavras NÃO têm imagem — a imagem é do nível/tela.
-6. [`APRENDIZADOS.md`](APRENDIZADOS.md) — gotchas técnicos.
-7. [`PROTOCOLO_VPS.md`](PROTOCOLO_VPS.md) — antes de rodar `analyze`/`test`: 1 comando
+7. [`APRENDIZADOS.md`](APRENDIZADOS.md) — gotchas técnicos.
+8. [`PROTOCOLO_VPS.md`](PROTOCOLO_VPS.md) — antes de rodar `analyze`/`test`: 1 comando
    por vez, fundo + log, sem build local (a VPS já derrubou sessão por OOM).
-8. O código da feature que vai tocar (`app/lib/features/<feature>/`).
+9. O código da feature que vai tocar (`app/lib/features/<feature>/`).
 
 ## 1. Regras de ouro (NÃO violar)
 - **Projeto isolado.** Só `/root/alfabetizacao_app/`. NUNCA tocar em `/root/trading*`,
@@ -28,6 +30,15 @@ Fluxo de trabalho para qualquer agente (ou pessoa) melhorar o app. O repositóri
   de release sai na **nuvem** quando houver CI.
 - **Não** apagar/editar arquivos sem necessidade; derive/adicione.
 - **Nunca commitar segredos** de assinatura (`*.jks`, `key.properties`) — já no `.gitignore`.
+- **Skills do projeto (`.claude/skills/`) são o jeito PADRÃO de fazer estas tarefas — use-as, não
+  refaça à mão:** `publicar-davi` (versão/CI/release/link), `ponte-muse` (ponte com a Muse, §6),
+  `adicionar-imagem` + `fundos-do-app` (imagens/fundos). Se uma skill divergir deste arquivo, vale
+  este arquivo — e a skill deve ser corrigida na mesma hora.
+- **Registrar na ponte (§6) é obrigatório** ao começar a sessão (ler) e ao fim de cada bloco
+  (PLANO/EXECUTADO/PENDENCIA/PERGUNTA) e de cada publicação — via `scripts/ponte.sh`. **Nunca**
+  dizer "registrado" sem `UPLOAD CONFERIDO` na saída.
+- **Verificação local segue o `PROTOCOLO_VPS.md`**: `free -h`, um comando `flutter` por vez,
+  `flutter test --concurrency=1`.
 - **Público = criança.** UI simples, texto grande, nada de fluxo confuso; erro **nunca**
   frustra (regra do futuro Modo Microfone: 3 tentativas + o app fala a palavra).
 
@@ -60,7 +71,8 @@ Rodar como root só emite um aviso; funciona. **Não** rode `flutter build apk` 
 3. **CI montado** (`.github/workflows/build-apk.yml`): todo push no `main` que toca `app/**`
    compila o APK release universal **na nuvem** (a VPS é fraca — NUNCA `flutter build apk` local)
    e publica no release rolling `ci-latest` (asset de nome fixo `primeiras-palavras.apk`).
-4. **⭐ REGRA DO USUÁRIO (2026-09-01): SEMPRE que concluir uma versão nova, ENTREGAR a ele o
+4. **Use a skill `publicar-davi`** (ela segue este §4 + `PROTOCOLO_VPS.md` e confere o APK baixado).
+   **⭐ REGRA DO USUÁRIO (2026-09-01): SEMPRE que concluir uma versão nova, ENTREGAR a ele o
    link direto do APK.** Passos (o `gh` já está autenticado como `viniciostristao1`):
    ```bash
    git add -A && git commit -m "vX.Y.Z — <resumo>"
@@ -78,6 +90,7 @@ Rodar como root só emite um aviso; funciona. **Não** rode `flutter build apk` 
 - [ ] `flutter analyze lib/ test/` limpo e `flutter test` verde.
 - [ ] Texto de UI em pt-BR; cores via `AppColors`/enums; nada fora de `/root/alfabetizacao_app/`.
 - [ ] Se mexeu no banco de palavras: sílabas corretas (2–4), sem duplicata; teste passa.
+- [ ] Entrada na ponte (`ponte-muse`) com **UPLOAD CONFERIDO** (início da sessão: ler; fim do bloco: EXECUTADO).
 - [ ] Se mexeu em imagem/fundo: seguiu `IMAGENS.md` (original em `docs/imagens_originais/`, derivado JPG 90 no pubspec, raiz do repo limpa, teste do asset).
 - [ ] Versão subida (`pubspec.yaml` + `versao.dart`) se a mudança é visível.
 - [ ] 1 linha em `ATUALIZACOES.md` (se visível) + nota em `APRENDIZADOS.md`.
@@ -104,3 +117,6 @@ no EXECUTADO, checklist com `[FEITO AAAA-MM-DD HH:MM]`, `[PENDENTE]` ou
 seguir (sem fingir registro).
 (f) A ponte e a UNICA fonte do que foi feito entre sessoes: ao retomar, ler o
 fim dela e conferir com `git log`.
+(g) **Ferramenta:** `scripts/ponte.sh ler|cabecalho|anexar` (skill `ponte-muse`) faz os passos
+(b) e a conferencia (c) automaticamente (baixa de novo, backup em /tmp, so no fim, sha256).
+Nao editar o arquivo do Drive de outro jeito.

@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:alfabetizacao/features/estudo/estudo_screen.dart';
 import 'package:alfabetizacao/features/futebol/futebol_menu_screen.dart';
 import 'package:flutter/material.dart';
@@ -10,13 +8,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 const _hdFacil = 'assets/futebol/futebol_facil_hd.jpg';
 
 void main() {
-  test('asset HD existe, está no pubspec e é leve', () {
-    expect(File('pubspec.yaml').readAsStringSync().contains(_hdFacil), isTrue);
-    final f = File(_hdFacil);
-    expect(f.existsSync(), isTrue);
-    expect(f.lengthSync(), lessThan(1024 * 1024));
-  });
-
   testWidgets('Fácil abre o Estudo com o fundo HD', (tester) async {
     SharedPreferences.setMockInitialValues({});
     tester.view.physicalSize = const Size(800, 360);

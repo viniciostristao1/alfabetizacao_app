@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:alfabetizacao/features/espaco/espaco_menu_screen.dart';
 import 'package:alfabetizacao/features/estudo/estudo_screen.dart';
 import 'package:flutter/material.dart';
@@ -12,15 +10,6 @@ const _hdMedio = 'assets/espaco/espaco_medio_hd.jpg';
 const _hdDificil = 'assets/espaco/espaco_dificil_hd.jpg';
 
 void main() {
-  test('asset HD existe, está no pubspec e é leve', () {
-    for (final a in [_hdFacil, _hdMedio, _hdDificil]) {
-      expect(File('pubspec.yaml').readAsStringSync().contains(a), isTrue);
-      final f = File(a);
-      expect(f.existsSync(), isTrue);
-      expect(f.lengthSync(), lessThan(1024 * 1024));
-    }
-  });
-
   for (final c in {'Fácil': _hdFacil, 'Médio': _hdMedio, 'Difícil': _hdDificil}
       .entries) {
     testWidgets('${c.key} abre o Estudo com o fundo HD', (tester) async {

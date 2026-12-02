@@ -42,6 +42,7 @@ Palavra(['ca', 'va', 'lo'], Categoria.animais, sub: 'terrestre'),
 - O **nível** sai do nº de sílabas (1–2 = fácil, 3 = média, 4 = difícil). Não há campo de nível.
 - Nomes próprios: inicial maiúscula nas sílabas (`['Da', 'vi']`) — a tela deixa tudo em
   CAIXA ALTA na exibição, mas o dado guarda a forma correta (útil p/ o futuro).
+- **Cada palavra nova exige 1 frase** em `services/banco_frases.dart` (chave `categoria|texto|tema|habitat|regiao`; 3–7 palavras, contendo a palavra-alvo; sem duplicata) — o `banco_frases_test` reprova palavra sem frase e frase órfã. Processo completo: `NOVA_CATEGORIA.md` §3.
 - Rode `flutter test` — o teste reprova sílaba vazia, palavra com nº de sílabas fora de 2–4,
   duplicata na mesma categoria+nível, e `sub` fora do conjunto previsto.
 

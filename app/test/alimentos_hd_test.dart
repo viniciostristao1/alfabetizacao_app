@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:alfabetizacao/features/alimentos/alimentos_menu_screen.dart';
 import 'package:alfabetizacao/features/estudo/estudo_screen.dart';
 import 'package:flutter/material.dart';
@@ -26,15 +24,6 @@ Future<EstudoScreen> _abre(WidgetTester tester, String rotulo) async {
 }
 
 void main() {
-  test('assets HD existem, estão no pubspec e são leves', () {
-    for (final a in [_hdFacil, _hdMedio, _hdDificil]) {
-      expect(File('pubspec.yaml').readAsStringSync().contains(a), isTrue);
-      final f = File(a);
-      expect(f.existsSync(), isTrue);
-      expect(f.lengthSync(), lessThan(1024 * 1024));
-    }
-  });
-
   testWidgets('Fácil abre o Estudo com o fundo HD', (tester) async {
     expect((await _abre(tester, 'Fácil')).fundoImagem, _hdFacil);
   });

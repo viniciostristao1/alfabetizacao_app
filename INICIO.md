@@ -18,7 +18,10 @@ gamificação (moedas/XP/nível). Offline. Meta futura: Play Store, como os apps
 > 3. registrar em [`APRENDIZADOS.md`](APRENDIZADOS.md) (técnico) e, se visível ao usuário,
 >    UMA LINHA em [`ATUALIZACOES.md`](ATUALIZACOES.md) (topo = mais recente); planos → [`IDEIAS.md`](IDEIAS.md).
 >
-> Imagens/fundos: ver [`IMAGENS.md`](IMAGENS.md) (e skills `adicionar-imagem`, `fundos-do-app`).
+> 4. **ponte com a Muse** (AGENTS §6): `scripts/ponte.sh ler` ao abrir a sessão; `ponte-muse` ao fim do bloco.
+>
+> **Skills do projeto** (`.claude/skills/`, use-as): `publicar-davi` · `ponte-muse` · `adicionar-imagem` · `fundos-do-app`.
+> Imagens/fundos: ver [`IMAGENS.md`](IMAGENS.md).
 >
 > Papéis dos docs: referência (`INICIO`) · **regras/como contribuir (`AGENTS.md`)** ·
 > mapa de padrões (`ARQUITETURA.md`) · técnico/gotchas (`APRENDIZADOS`) · changelog do
