@@ -54,6 +54,9 @@ Para usar: entre a HomeScreen e a NivelScreen (ou dentro da NivelScreen), adicio
 por `sub` e passe-o ao `palavrasDe(...)` (crie uma variante que também filtre por `sub`).
 Nenhuma reescrita do banco é necessária.
 
+## ➕ Adicionar/trocar IMAGEM ou FUNDO
+Ver [`IMAGENS.md`](IMAGENS.md) (convenções + tabela de fundos) e as skills `adicionar-imagem` / `fundos-do-app`. Palavra não tem imagem; o fundo é por nível (`fundoImagem` do `EstudoScreen`).
+
 ## ➕ Adicionar uma TELA/feature
 - Pasta `features/<x>/`, tela `StatelessWidget`/`StatefulWidget` (ou `ConsumerWidget` quando
   precisar de Riverpod, ex.: ler moedas/troféus).

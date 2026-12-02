@@ -13,4 +13,6 @@ app/assets/
 ```
 
 Declarados em `app/pubspec.yaml` → `flutter/assets`.
-Originais em `docs/imagens_originais/` (não vão pro APK).
+Originais em `docs/imagens_originais/` (não vão pro APK; fundos HD em `fundos_hd_niveis/`).
+
+> Convenções (nomes, `_hd.jpg`, pubspec, peso, onde ficam os originais): ver `IMAGENS.md` na raiz do repo. Fundos HD por nível: `objetos/`, `alimentos/`, `espaco/` (Fácil/Médio/Difícil) e `futebol/` (Fácil) em `<categoria>_<nivel>_hd.jpg`.

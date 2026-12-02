@@ -41,7 +41,7 @@ Não comece sem isso (foi o que travou/voltou nas versões do Espaço):
 - Fatiar a composta (se preciso) em `xxx_facil.png`, `xxx_medio.png`,
   `xxx_dificil.png`, `xxx_temas.png` (topo ~3 painéis + base larga, como Espaço).
 - **Registrar as 4 + a foto dos temas no `app/pubspec.yaml`** (sem isso o asset
-  não embarca). Mover a original da raiz para `assets/` (raiz não embarca).
+  não embarca). Mover a original da raiz para `docs/imagens_originais/` (raiz e `docs/` não embarcam) e gerar o fundo HD de cada nível conforme [`IMAGENS.md`](IMAGENS.md) / skill `adicionar-imagem`.
 
 ## 5. Menu da categoria — `app/lib/features/xxx/xxx_menu_screen.dart`
 - Molde `AlimentosMenuScreen`: `Column` com `Row` de 3 em cima (`flex 5`) +

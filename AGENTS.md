@@ -11,10 +11,15 @@ Fluxo de trabalho para qualquer agente (ou pessoa) melhorar o app. O repositóri
    completa de palavras** (Fácil/Médio/Difícil + Temas + Selecionar + Coleção). Ler INTEIRO
    antes de qualquer pedido de "cria a categoria X". Categoria de **Contas/matemática**
    → [`NOVA_CONTA.md`](NOVA_CONTA.md) (molde Multiplicação).
-5. [`APRENDIZADOS.md`](APRENDIZADOS.md) — gotchas técnicos.
-6. [`PROTOCOLO_VPS.md`](PROTOCOLO_VPS.md) — antes de rodar `analyze`/`test`: 1 comando
+5. [`IMAGENS.md`](IMAGENS.md) — **toda tarefa que envolva imagem/fundo** (upload novo na raiz do
+   repo, "troca o fundo de X", "coloquei uma imagem"). Convenções de pastas/nomes/pubspec/peso e
+   tabela de cada fundo. Skills do projeto (`.claude/skills/`): **`adicionar-imagem`** (integrar
+   upload: identificar, JPG 90 ≤1672 px, `git mv` do original, pubspec, teste) e **`fundos-do-app`**
+   (onde cada fundo é definido e como trocar). Palavras NÃO têm imagem — a imagem é do nível/tela.
+6. [`APRENDIZADOS.md`](APRENDIZADOS.md) — gotchas técnicos.
+7. [`PROTOCOLO_VPS.md`](PROTOCOLO_VPS.md) — antes de rodar `analyze`/`test`: 1 comando
    por vez, fundo + log, sem build local (a VPS já derrubou sessão por OOM).
-7. O código da feature que vai tocar (`app/lib/features/<feature>/`).
+8. O código da feature que vai tocar (`app/lib/features/<feature>/`).
 
 ## 1. Regras de ouro (NÃO violar)
 - **Projeto isolado.** Só `/root/alfabetizacao_app/`. NUNCA tocar em `/root/trading*`,
@@ -73,6 +78,7 @@ Rodar como root só emite um aviso; funciona. **Não** rode `flutter build apk` 
 - [ ] `flutter analyze lib/ test/` limpo e `flutter test` verde.
 - [ ] Texto de UI em pt-BR; cores via `AppColors`/enums; nada fora de `/root/alfabetizacao_app/`.
 - [ ] Se mexeu no banco de palavras: sílabas corretas (2–4), sem duplicata; teste passa.
+- [ ] Se mexeu em imagem/fundo: seguiu `IMAGENS.md` (original em `docs/imagens_originais/`, derivado JPG 90 no pubspec, raiz do repo limpa, teste do asset).
 - [ ] Versão subida (`pubspec.yaml` + `versao.dart`) se a mudança é visível.
 - [ ] 1 linha em `ATUALIZACOES.md` (se visível) + nota em `APRENDIZADOS.md`.
 
