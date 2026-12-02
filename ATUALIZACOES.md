@@ -2,6 +2,9 @@
 
 Mudanças visíveis para o usuário. Topo = mais recente.
 
+## v0.106.14 (2026-12-02)
+- **Futebol › Médio e Difícil com fundo em alta qualidade:** o Médio agora tem o estádio cheio ao pôr do sol, com a torcida de costas, e o Difícil o estádio grande iluminado com as bandeiras da torcida, nítidos e no formato da tela deitada. Os três níveis do Futebol já têm fundo HD.
+
 ## v0.106.13 (2026-12-01)
 - **Futebol › Fácil com fundo em alta qualidade:** o fundo das palavras e frases do Fácil agora é a pelada no campinho, nítida e no formato da tela deitada.
 
