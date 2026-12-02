@@ -23,8 +23,9 @@ relate o que foi encerrado. Nunca `killall`, nunca mexa em processo alheio
 - Testes sempre com **`--concurrency=1`**.
 - `analyze` e cada `test` rodam em **segundo plano com log**:
   ```bash
-  nohup /root/flutter/bin/flutter analyze lib/ test/ > /tmp/analyze.log 2>&1 &
-  nohup /root/flutter/bin/flutter test test/<arquivo>_test.dart --concurrency=1 > /tmp/test-<nome>.log 2>&1 &
+  cd /root/alfabetizacao_app/app
+  # em SEQUÊNCIA, nunca os dois juntos (um único nohup; teste avulso: troque o 2º comando)
+  nohup bash -c '/root/flutter/bin/flutter analyze lib/ test/; /root/flutter/bin/flutter test test/<arquivo>_test.dart --concurrency=1' > /tmp/alfa-verifica.log 2>&1 &
   ```
   Acompanhe o log por polling (`tail`); se a sessão cair, o processo
   costuma sobreviver — mas o `systemd-oomd` pode matar o processo junto.
