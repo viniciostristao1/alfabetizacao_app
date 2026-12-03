@@ -20,6 +20,7 @@ import '../historinhas/historinhas_menu_screen.dart';
 import '../jogo_da_velha/jogo_da_velha_screen.dart';
 import '../nomes/nomes_menu_screen.dart';
 import '../objetos/objetos_menu_screen.dart';
+import '../../widgets/ajuste_pontuacao.dart';
 
 /// Tela principal (PAISAGEM): as modalidades de palavras.
 /// O emoji/cor de cada card é só apoio visual — a criança que ainda não lê
@@ -128,19 +129,22 @@ class _HomeScreenState extends State<HomeScreen> {
           Padding(
             padding: const EdgeInsets.only(right: 6),
             child: Center(
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                decoration: BoxDecoration(
-                  color: AppColors.surface2,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Text(
-                  '🪙 $_moedas · Nv ${ProgressoRepository.nivelDe(_xp)}',
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.text,
+              child: ToqueAjustePontuacao(
+                onFechou: _carregarPontuacao,
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: AppColors.surface2,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Text(
+                    '🪙 $_moedas · Nv ${ProgressoRepository.nivelDe(_xp)}',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.text,
+                    ),
                   ),
                 ),
               ),

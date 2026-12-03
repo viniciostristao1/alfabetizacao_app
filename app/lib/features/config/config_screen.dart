@@ -8,12 +8,11 @@ import '../../services/config_leitura.dart';
 import '../../services/config_mic.dart';
 import '../../services/config_modo.dart';
 import '../../services/config_ordem.dart';
-import '../../services/progresso_repository.dart';
 import '../../theme/app_colors.dart';
 
 /// Configurações. Por enquanto:
-///  - **Pontuação:** o pai/mãe ajusta as moedas 🪙 e o nível ⭐ do Davi
-///    (ex.: começar de novo, acertar a contagem);
+///  - (A pontuação — moedas 🪙 e nível ⭐ — NÃO é mais ajustada aqui: o ajuste
+///    abre ao tocar no selo de moedas, ver `widgets/ajuste_pontuacao.dart`);
 ///  - **Como mostrar as palavras** (MAIÚSCULAS / minúsculas) e se o app deve
 ///    **falar** em voz alta;
 ///  - **Palavra ou frases** (Modo Frases: cada palavra vira 1 frase);
@@ -29,8 +28,6 @@ class ConfigScreen extends StatefulWidget {
 
 class _ConfigScreenState extends State<ConfigScreen> {
   List<Regiao>? _fases;
-  int _moedas = 0;
-  int _xp = 0;
   ModoLeitura _modo = ModoLeitura.maiuscula;
   ModoJogo _jogo = ModoJogo.palavra;
   bool _falar = true;
@@ -40,7 +37,6 @@ class _ConfigScreenState extends State<ConfigScreen> {
   // Acordeões: cada seção abre/fecha sozinha. Começam TODAS fechadas a cada
   // entrada na tela (o State nasce zerado); o estado vive aqui no State, então
   // sobrevive a setState de outros controles e à rolagem durante a sessão.
-  bool _pontuacaoAberta = false;
   bool _leituraAberta = false;
   bool _jogoAberta = false;
   bool _falarAberta = false;
@@ -55,8 +51,6 @@ class _ConfigScreenState extends State<ConfigScreen> {
 
   Future<void> _carregar() async {
     final fases = await ConfigOrdem.fases();
-    final moedas = await ProgressoRepository.moedas();
-    final xp = await ProgressoRepository.xp();
     final modo = await ConfigLeitura.carregar();
     final jogo = await ConfigModo.carregar();
     final falar = await ConfigFala.ativado();
@@ -65,8 +59,6 @@ class _ConfigScreenState extends State<ConfigScreen> {
     if (mounted) {
       setState(() {
         _fases = fases;
-        _moedas = moedas;
-        _xp = xp;
         _modo = modo;
         _jogo = jogo;
         _falar = falar;
@@ -111,148 +103,16 @@ class _ConfigScreenState extends State<ConfigScreen> {
     ConfigOrdem.salvar(fases.map((h) => h.chave).toList());
   }
 
-  void _mudarMoedas(int delta) {
-    final novo = (_moedas + delta).clamp(0, 999999);
-    setState(() => _moedas = novo);
-    ProgressoRepository.salvarMoedas(novo);
-  }
-
-  void _mudarNivel(int delta) {
-    // O nível é derivado do XP; editar o nível ajusta o XP correspondente.
-    final nivelAtual = ProgressoRepository.nivelDe(_xp);
-    final novoNivel = (nivelAtual + delta).clamp(1, 99);
-    if (novoNivel == nivelAtual) return;
-    final novoXp = (novoNivel - 1) * ProgressoRepository.xpPorNivel;
-    setState(() => _xp = novoXp);
-    ProgressoRepository.salvarXp(novoXp);
-  }
-
-  /// Zera as moedas e o nível (XP) — "começar do zero". Pede confirmação.
-  Future<void> _zerarPontuacao() async {
-    final zerar = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Zerar tudo?'),
-        content: const Text(
-          'As moedas e o nível do Davi voltam a zero.',
-          style: TextStyle(fontSize: 16),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.danger,
-            ),
-            child: const Text('Zerar'),
-          ),
-        ],
-      ),
-    );
-    if (zerar != true || !mounted) return;
-    setState(() {
-      _moedas = 0;
-      _xp = 0;
-    });
-    await ProgressoRepository.salvarMoedas(0);
-    await ProgressoRepository.salvarXp(0);
-  }
-
-  /// A seção de pontuação é o ITEM 0 da lista (não é arrastável).
+  /// As seções de ajuste são o ITEM 0 da lista (não é arrastável).
   /// Cada bloco é um acordeão RECOLHIDO por padrão (ver [_SecaoAcordeao]).
-  Widget _secaoPontuacao() {
-    final nivel = ProgressoRepository.nivelDe(_xp);
+  Widget _secoesDeAjuste() {
     const tolRotulos = ['Exato', 'Tolerante', 'Bem tolerante'];
     return Padding(
-      key: const ValueKey('pontuacao'),
+      key: const ValueKey('ajustes'),
       padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _SecaoAcordeao(
-            titulo: 'Pontuação',
-            descricao: 'Ajuste as moedas e o nível do Davi (o toque muda 1; segurar '
-                'pressionado muda 10 nas moedas).',
-            resumo: '🪙 $_moedas · Nv $nivel',
-            aberta: _pontuacaoAberta,
-            onToggle: () =>
-                setState(() => _pontuacaoAberta = !_pontuacaoAberta),
-            filho: Card(
-              color: AppColors.surface,
-              margin: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  ListTile(
-                    leading: const Text('🪙', style: TextStyle(fontSize: 24)),
-                    title: const Text('Moedas',
-                        style:
-                            TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _BotaoMaisMenos(
-                          icon: Icons.restart_alt_rounded,
-                          tooltip: 'Zerar moedas e nível',
-                          onTap: _zerarPontuacao,
-                        ),
-                        const SizedBox(width: 8),
-                        _BotaoMaisMenos(
-                          icon: Icons.remove_rounded,
-                          onTap: () => _mudarMoedas(-1),
-                          onLongPress: () => _mudarMoedas(-10),
-                        ),
-                        SizedBox(
-                          width: 56,
-                          child: Center(
-                            child: Text('$_moedas',
-                                style: const TextStyle(
-                                    fontSize: 20, fontWeight: FontWeight.w800)),
-                          ),
-                        ),
-                        _BotaoMaisMenos(
-                          icon: Icons.add_rounded,
-                          onTap: () => _mudarMoedas(1),
-                          onLongPress: () => _mudarMoedas(10),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Divider(height: 1, color: AppColors.line),
-                  ListTile(
-                    leading: const Text('⭐', style: TextStyle(fontSize: 24)),
-                    title: const Text('Nível',
-                        style:
-                            TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _BotaoMaisMenos(
-                          icon: Icons.remove_rounded,
-                          onTap: () => _mudarNivel(-1),
-                        ),
-                        SizedBox(
-                          width: 56,
-                          child: Center(
-                            child: Text('Nv $nivel',
-                                style: const TextStyle(
-                                    fontSize: 20, fontWeight: FontWeight.w800)),
-                          ),
-                        ),
-                        _BotaoMaisMenos(
-                          icon: Icons.add_rounded,
-                          onTap: () => _mudarNivel(1),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 14),
           _SecaoAcordeao(
             titulo: 'Como mostrar as palavras',
             descricao: 'MAIÚSCULAS (mais fácil de começar), minúsculas, '
@@ -396,7 +256,7 @@ class _ConfigScreenState extends State<ConfigScreen> {
                 _reordenar(velho - 1, novo - 1);
               },
               itemBuilder: (context, i) {
-                if (i == 0) return _secaoPontuacao();
+                if (i == 0) return _secoesDeAjuste();
                 final h = fases[i - 1];
                 return Card(
                   key: ValueKey(h.chave),
@@ -579,40 +439,5 @@ class _SecaoAcordeaoState extends State<_SecaoAcordeao>
         ),
       ],
     );
-  }
-}
-
-/// Botão circular "−"/"+" dos ajustes de pontuação.
-class _BotaoMaisMenos extends StatelessWidget {
-  const _BotaoMaisMenos({
-    required this.icon,
-    required this.onTap,
-    this.onLongPress,
-    this.tooltip,
-  });
-
-  final IconData icon;
-  final VoidCallback onTap;
-  final VoidCallback? onLongPress;
-  final String? tooltip;
-
-  @override
-  Widget build(BuildContext context) {
-    final botao = InkWell(
-      onTap: onTap,
-      onLongPress: onLongPress,
-      customBorder: const CircleBorder(),
-      child: Container(
-        width: 38,
-        height: 38,
-        decoration: BoxDecoration(
-          color: AppColors.surface2,
-          shape: BoxShape.circle,
-          border: Border.all(color: AppColors.lineStrong),
-        ),
-        child: Icon(icon, color: AppColors.text, size: 22),
-      ),
-    );
-    return tooltip == null ? botao : Tooltip(message: tooltip!, child: botao);
   }
 }

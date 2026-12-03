@@ -2,6 +2,9 @@
 
 Mudanças visíveis para o usuário. Topo = mais recente.
 
+## v0.106.17 (2026-12-03)
+- **Ajustar moedas e nível tocando no selo de moedas:** ao tocar no selo "🪙 moedas · Nv" (na tela inicial e nas telas de cada categoria) abre o ajuste de moedas, nível e "Zerar tudo". Esse ajuste saiu das Configurações.
+
 ## v0.106.16 (2026-12-03)
 - **Animais › Ártico, Savana, Selva e Aquático com fundo em alta qualidade:** o Ártico agora tem a ursa e o filhote, a foca, a morsa, a orca, os pinguins e a aurora boreal; a Savana tem o leão com a família, o elefante, a girafa, o rinoceronte e as zebras ao pôr do sol; a Selva tem a onça-pintada, o tucano, a arara, o macaco e a capivara diante da cachoeira; o Aquático tem a baleia, os golfinhos, a tartaruga, o polvo, o peixe-palhaço e o cavalo-marinho no recife de corais. Todos nítidos e no formato da tela deitada.
 

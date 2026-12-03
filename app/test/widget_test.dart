@@ -1,6 +1,5 @@
 import 'package:alfabetizacao/features/config/config_screen.dart';
 import 'package:alfabetizacao/main.dart';
-import 'package:alfabetizacao/services/progresso_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -241,39 +240,15 @@ void main() {
     expect(find.text('GATO'), findsOneWidget);
   });
 
-  testWidgets('config: ajustar moedas e nível na engrenagem', (tester) async {
+  testWidgets('config: não tem mais ajuste de pontuação (agora é no selo)',
+      (tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(
       const ProviderScope(child: MaterialApp(home: ConfigScreen())),
     );
     await tester.pumpAndSettle();
-
-    // seções começam recolhidas: título + resumo visíveis, controles escondidos
-    expect(find.text('Pontuação'), findsOneWidget);
+    expect(find.text('Pontuação'), findsNothing);
     expect(find.text('Moedas'), findsNothing);
-    expect(find.text('Nível'), findsNothing);
-
-    // abre tocando no título
-    await tester.tap(find.text('Pontuação'));
-    await tester.pumpAndSettle();
-    expect(find.text('Moedas'), findsOneWidget);
-    expect(find.text('Nível'), findsOneWidget);
-
-    // + nas moedas → saldo 1
-    await tester.tap(find.byIcon(Icons.add_rounded).first);
-    await tester.pumpAndSettle();
-    expect(await ProgressoRepository.moedas(), 1);
-
-    // + no nível → XP 25 → Nv 2
-    await tester.tap(find.byIcon(Icons.add_rounded).last);
-    await tester.pumpAndSettle();
-    expect(await ProgressoRepository.xp(), 25);
-    expect(find.text('Nv 2'), findsOneWidget);
-
-    // tocar de novo recolhe (setinha sincronizada)
-    await tester.tap(find.text('Pontuação'));
-    await tester.pumpAndSettle();
-    expect(find.text('Moedas'), findsNothing);
-    expect(find.text('Nível'), findsNothing);
+    expect(find.text('Como mostrar as palavras'), findsOneWidget);
   });
 }

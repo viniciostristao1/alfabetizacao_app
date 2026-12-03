@@ -4,6 +4,7 @@ import '../../models/categoria.dart';
 import '../../services/grade_caca.dart';
 import '../../services/progresso_repository.dart';
 import 'caca_classica_screen.dart';
+import '../../widgets/ajuste_pontuacao.dart';
 
 /// Menu do Caça-palavras (molde ContasMenuScreen): a criança escolhe o TEMA
 /// das palavras (6 categorias, com o pool que já existe) e o NÍVEL
@@ -132,20 +133,23 @@ class _CacaMenuScreenState extends State<CacaMenuScreen> {
                           letterSpacing: 0.5),
                     ),
                   ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.55),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: Colors.white24),
-                    ),
-                    child: Text(
-                      '🪙 $_moedas · Nv ${ProgressoRepository.nivelDe(_xp)}',
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800),
+                  ToqueAjustePontuacao(
+                    onFechou: _carregar,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.55),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: Colors.white24),
+                      ),
+                      child: Text(
+                        '🪙 $_moedas · Nv ${ProgressoRepository.nivelDe(_xp)}',
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800),
+                      ),
                     ),
                   ),
                 ],

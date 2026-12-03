@@ -7,6 +7,7 @@ import '../../services/progresso_repository.dart';
 import '../estudo/estudo_screen.dart';
 import '../selecao/selecao_objetos_screen.dart';
 import 'temas_screen.dart';
+import '../../widgets/ajuste_pontuacao.dart';
 
 class ObjetosMenuScreen extends StatefulWidget {
   const ObjetosMenuScreen({super.key});
@@ -157,16 +158,19 @@ class _ObjetosMenuScreenState extends State<ObjetosMenuScreen> {
               alignment: Alignment.topRight,
               child: Padding(
                 padding: const EdgeInsets.all(8),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.55),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: Colors.white24),
-                  ),
-                  child: Text(
-                    '🪙 $_moedas · Nv ${ProgressoRepository.nivelDe(_xp)}',
-                    style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w800),
+                child: ToqueAjustePontuacao(
+                  onFechou: _carregar,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.55),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: Colors.white24),
+                    ),
+                    child: Text(
+                      '🪙 $_moedas · Nv ${ProgressoRepository.nivelDe(_xp)}',
+                      style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w800),
+                    ),
                   ),
                 ),
               ),

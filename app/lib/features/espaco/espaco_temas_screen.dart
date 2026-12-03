@@ -9,6 +9,7 @@ import '../../services/progresso_repository.dart';
 import '../../theme/app_colors.dart';
 import '../colecao/colecao_espaco_screen.dart';
 import '../estudo/estudo_screen.dart';
+import '../../widgets/ajuste_pontuacao.dart';
 
 /// Temas do Espaço (PAISAGEM): foto do hangar com 4 círculos de fase em
 /// zigue-zague (Planetas → Naves → Astros → Missão) + botões embaixo
@@ -183,16 +184,19 @@ class _EspacoTemasScreenState extends State<EspacoTemasScreen> {
               alignment: Alignment.topRight,
               child: Padding(
                 padding: const EdgeInsets.all(8),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.55),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: Colors.white24),
-                  ),
-                  child: Text(
-                    '🪙 $_moedas · Nv ${ProgressoRepository.nivelDe(_xp)}',
-                    style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w800),
+                child: ToqueAjustePontuacao(
+                  onFechou: _carregarPontuacao,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.55),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: Colors.white24),
+                    ),
+                    child: Text(
+                      '🪙 $_moedas · Nv ${ProgressoRepository.nivelDe(_xp)}',
+                      style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w800),
+                    ),
                   ),
                 ),
               ),
