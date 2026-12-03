@@ -141,7 +141,7 @@ Nao editar o arquivo do Drive de outro jeito.
 
 **Atualizado em 2026-12-02 · versão `0.106.16+169`** (pubspec + `kVersao` iguais) · `flutter analyze
 lib/ test/` limpo · **265 testes** (37 arquivos em `app/test/`).
-- **Publicado:** release `v0.106.15` (APK universal, link perene no §4). Último commit de
+- **Publicado:** release `v0.106.16` (APK universal, link perene no §4). Último commit de
   tooling/docs sem versão nova: ferramentas (`scripts/ponte.sh`, `scripts/imagem_hd.py`), skills e
   teste genérico dos fundos HD.
 - **Fundos HD por nível (JPG 90, 1672 px, `*_hd.jpg`) já integrados:** Objetos (Fácil/Médio/Difícil),
@@ -150,7 +150,7 @@ lib/ test/` limpo · **265 testes** (37 arquivos em `app/test/`).
 - **Decisão em aberto (pergunta ao usuário desde a ponte T009):** converter `caca_fundo.png`,
   `contas_fundo`, `home_fundo`, `colecao_fundo` (PNG de 2–3 MB) para JPG 90 (~−8 MB no APK).
 - **Ponte com a Muse:** última entrada T012 (próxima livre T013) — confirme com `scripts/ponte.sh ler`.
-- **Para o usuário testar:** APK v0.106.15 no aparelho (HD de Objetos, Alimentos, Espaço, Futebol nos 3 níveis; Home com cards semitransparentes).
+- **Para o usuário testar:** APK v0.106.16 no aparelho (HD de Objetos, Alimentos, Espaço, Futebol, Animais Ártico/Savana/Selva/Aquático; Home com cards semitransparentes).
 
 ## 8. O app — referência
 
