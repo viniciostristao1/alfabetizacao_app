@@ -26,7 +26,9 @@ Descoberto em 2026-12-01. Resumo curto; detalhes de categoria nova em `NOVA_CATE
 | Fácil/Médio/Difícil de Objetos (estudo) | `objetos_facil_hd.jpg`, `objetos_medio_hd.jpg`, `objetos_dificil_hd.jpg` | `objetos_menu_screen.dart` `_abrirNivel` |
 | Temas (fases) | `<cat>_temas_foto.png` | `<cat>/temas_screen.dart` (`BoxFit.fill` + aspect) |
 | Animais | `habitat_*.jpg`, `mapa_animais.jpg`, `mapa_mundi.jpg` | `_fundoImagemHabitat()` |
+| Animais › Ártico, Savana, Selva e Aquático (estudo) | `habitat_artico_hd.jpg`, `habitat_savana_hd.jpg`, `habitat_selva_hd.jpg`, `habitat_aquatico_hd.jpg` | `habitat_map_screen.dart` `_fundoImagemHabitat()`; a célula do mapa (`_assetFor`) segue com os recortes `habitat_artico.jpg` / `habitat_savana.jpg` / `habitat_selva.jpg` / `habitat_aquatico.jpg` |
 | Home / Contas / Caça / Coleções | `home_fundo`, `contas_fundo`, `caca_fundo`, `colecao_fundo` | cada tela, `cover` + véu |
 
 ## Pendências
+- Animais › Aves/Fazenda ainda usa o recorte de 512 px como fundo do Estudo; Ártico, Savana, Selva e Aquático têm HD.
 - Nomes ainda usam o recorte pequeno (~500 px) como fundo do Estudo.

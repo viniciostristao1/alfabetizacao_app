@@ -78,10 +78,10 @@ class _HabitatMapScreenState extends State<HabitatMapScreen> {
   /// (mesmo molde de Hortifruti/Cafeteria). A Fazenda não tem arte própria:
   /// usa a das Aves (entram juntas na mesma célula).
   String _fundoImagemHabitat(Habitat h) => switch (h) {
-        Habitat.artico => 'assets/habitats/habitat_artico.jpg',
-        Habitat.savana => 'assets/habitats/habitat_savana.jpg',
-        Habitat.selva => 'assets/habitats/habitat_selva.jpg',
-        Habitat.aquatico => 'assets/habitats/habitat_aquatico.jpg',
+        Habitat.artico => 'assets/habitats/habitat_artico_hd.jpg',
+        Habitat.savana => 'assets/habitats/habitat_savana_hd.jpg',
+        Habitat.selva => 'assets/habitats/habitat_selva_hd.jpg',
+        Habitat.aquatico => 'assets/habitats/habitat_aquatico_hd.jpg',
         Habitat.aves || Habitat.fazenda => 'assets/habitats/habitat_aves.jpg',
       };
 

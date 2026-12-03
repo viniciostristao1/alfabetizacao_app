@@ -29,6 +29,10 @@ Não são usadas diretamente pelo app — são a **fonte** para gerar os assets 
 | `fundos_hd_niveis/espaco_medio_original.png` (upload `file_00000000fea08…`) (1870×841) | `assets/espaco/espaco_medio_hd.jpg` (1672×751, JPG 90) | **Espaço › Médio** fundo do Estudo (HD, foguete e planetas) |
 | `fundos_hd_niveis/espaco_dificil_original.png` (upload `file_0000000084bc8…`) (1869×842) | `assets/espaco/espaco_dificil_hd.jpg` (1672×753, JPG 90) | **Espaço › Difícil** fundo do Estudo (HD, robô e antena) |
 | `fundos_hd_niveis/futebol_facil_original.png` (upload `file_000000001bc88…`) (1869×842) | `assets/futebol/futebol_facil_hd.jpg` (1672×753, JPG 90) | **Futebol › Fácil** fundo do Estudo (HD, pelada) |
+| `fundos_hd_niveis/animais_artico_original.png` (enviada no chat, sem hash de upload) (1672×941) | `assets/habitats/habitat_artico_hd.jpg` (1672×941, JPG 90) | **Animais › Ártico** fundo do Estudo (HD); a célula do mapa segue com `habitat_artico.jpg` |
+| `fundos_hd_niveis/animais_savana_original.png` (enviada no chat, sem hash de upload) (1672×941) | `assets/habitats/habitat_savana_hd.jpg` (1672×941, JPG 90) | **Animais › Savana** fundo do Estudo (HD); a célula do mapa segue com `habitat_savana.jpg` |
+| `fundos_hd_niveis/animais_selva_original.png` (enviada no chat, sem hash de upload) (1672×941) | `assets/habitats/habitat_selva_hd.jpg` (1672×941, JPG 90) | **Animais › Selva** fundo do Estudo (HD); a célula do mapa segue com `habitat_selva.jpg` |
+| `fundos_hd_niveis/animais_aquatico_original.png` (enviada no chat, sem hash de upload) (1672×941) | `assets/habitats/habitat_aquatico_hd.jpg` (1672×941, JPG 90) | **Animais › Aquático** fundo do Estudo (HD); a célula do mapa segue com `habitat_aquatico.jpg` |
 | `fundos_hd_niveis/futebol_medio_original.png` (upload `file_000000008b04820e8c…`) (1672×941) | `assets/futebol/futebol_medio_hd.jpg` (1672×941, JPG 90) | **Futebol › Médio** fundo do Estudo (HD) |
 | `fundos_hd_niveis/futebol_dificil_original.png` (upload `file_000000001998820ebb…`) (1672×941) | `assets/futebol/futebol_dificil_hd.jpg` (1672×941, JPG 90) | **Futebol › Difícil** fundo do Estudo (HD) |
 
