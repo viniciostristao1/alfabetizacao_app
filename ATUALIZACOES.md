@@ -2,6 +2,9 @@
 
 Mudanças visíveis para o usuário. Topo = mais recente.
 
+## v0.106.18 (2026-12-03)
+- **Animais › Aves e Fazenda com fundo em alta qualidade:** o fundo das palavras e frases de Aves e Fazenda agora é a fazenda com o celeiro vermelho, a vaca, o porco, o cavalo, a ovelha, o galo, os patinhos e as aves no poleiro, nítida e no formato da tela deitada. Os cinco habitats de Animais já têm fundo HD.
+
 ## v0.106.17 (2026-12-03)
 - **Ajustar moedas e nível tocando no selo de moedas:** ao tocar no selo "🪙 moedas · Nv" (na tela inicial e nas telas de cada categoria) abre o ajuste de moedas, nível e "Zerar tudo". Esse ajuste saiu das Configurações.
 

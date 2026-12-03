@@ -83,7 +83,9 @@ class _HabitatMapScreenState extends State<HabitatMapScreen> {
         Habitat.savana => 'assets/habitats/habitat_savana_hd.jpg',
         Habitat.selva => 'assets/habitats/habitat_selva_hd.jpg',
         Habitat.aquatico => 'assets/habitats/habitat_aquatico_hd.jpg',
-        Habitat.aves || Habitat.fazenda => 'assets/habitats/habitat_aves.jpg',
+        Habitat.aves ||
+        Habitat.fazenda =>
+          'assets/habitats/habitat_aves_hd.jpg',
       };
 
   Future<void> _abrirHabitat(Habitat h) async {

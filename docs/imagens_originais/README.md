@@ -33,6 +33,7 @@ Não são usadas diretamente pelo app — são a **fonte** para gerar os assets 
 | `fundos_hd_niveis/animais_savana_original.png` (enviada no chat, sem hash de upload) (1672×941) | `assets/habitats/habitat_savana_hd.jpg` (1672×941, JPG 90) | **Animais › Savana** fundo do Estudo (HD); a célula do mapa segue com `habitat_savana.jpg` |
 | `fundos_hd_niveis/animais_selva_original.png` (enviada no chat, sem hash de upload) (1672×941) | `assets/habitats/habitat_selva_hd.jpg` (1672×941, JPG 90) | **Animais › Selva** fundo do Estudo (HD); a célula do mapa segue com `habitat_selva.jpg` |
 | `fundos_hd_niveis/animais_aquatico_original.png` (enviada no chat, sem hash de upload) (1672×941) | `assets/habitats/habitat_aquatico_hd.jpg` (1672×941, JPG 90) | **Animais › Aquático** fundo do Estudo (HD); a célula do mapa segue com `habitat_aquatico.jpg` |
+| `fundos_hd_niveis/animais_aves_fazenda_original.png` (enviada no chat, sem hash de upload) (1672×941) | `assets/habitats/habitat_aves_hd.jpg` (1672×941, JPG 90) | **Animais › Aves e Fazenda** fundo do Estudo (HD, vale p/ as duas); a célula do mapa segue com `habitat_aves.jpg` |
 | `fundos_hd_niveis/futebol_medio_original.png` (upload `file_000000008b04820e8c…`) (1672×941) | `assets/futebol/futebol_medio_hd.jpg` (1672×941, JPG 90) | **Futebol › Médio** fundo do Estudo (HD) |
 | `fundos_hd_niveis/futebol_dificil_original.png` (upload `file_000000001998820ebb…`) (1672×941) | `assets/futebol/futebol_dificil_hd.jpg` (1672×941, JPG 90) | **Futebol › Difícil** fundo do Estudo (HD) |
 

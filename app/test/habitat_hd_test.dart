@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Animais › Ártico, Savana, Selva e Aquático usam a cena HD (JPG 90) como
+/// Animais › Ártico, Savana, Selva, Aquático e Aves/Fazenda usam a cena HD (JPG 90) como
 /// fundo do Estudo. Chave = texto EXATO da célula do mapa (emoji + rótulo em
 /// maiúsculas, como o `_Nome`): `textContaining('SELVA')` pegava outro widget.
 const _hd = {
@@ -12,6 +12,7 @@ const _hd = {
   '🦁  SAVANA': 'assets/habitats/habitat_savana_hd.jpg',
   '🌴  SELVA': 'assets/habitats/habitat_selva_hd.jpg',
   '🐠  AQUÁTICO': 'assets/habitats/habitat_aquatico_hd.jpg',
+  '🦅  AVES E FAZENDA': 'assets/habitats/habitat_aves_hd.jpg',
 };
 
 void main() {
