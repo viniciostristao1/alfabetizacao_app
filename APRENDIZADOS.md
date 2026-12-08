@@ -2,6 +2,13 @@
 
 Notas técnicas e decisões. Topo = mais recente.
 
+## 2026-12-08 — v0.106.19 (4 fundos de tela: PNG → JPG 90)
+- Decisão parada desde a ponte T009 (28/11), liberada pelo dono em 08/12 ("Pode executar"). `home_fundo`, `contas_fundo`, `caca_fundo` e `colecao_fundo` eram PNG RGB **sem transparência**, de 2,4 a 2,7 MB cada (10,0 MB juntos).
+- Viraram JPG 90 com `optimize` e largura ≤ 1672, a mesma receita do `scripts/imagem_hd.py`: de 0,39 a 0,46 MB cada (1,7 MB juntos), **−8,3 MB** de assets. Só a Caça encolheu (1870×841 → 1672×752); as outras já cabiam.
+- **Fidelidade** medida contra o original (PSNR): Home 37,1 dB, Coleções 36,3 dB, Contas 35,4 dB e Caça 32,3 dB (a Caça tem mais textura fina). O erro médio ficou entre 2,2 e 3,6 de 255 por canal. As telas desenham com `cover` + véu; Home e Caça foram abertas e conferidas a olho, sem defeito visível.
+- **Originais:** Home, Contas e Coleções já estavam guardados em `docs/imagens_originais/file_…png` com o mesmo sha256, então só saíram de `app/assets/` (sem cópia repetida). A Caça era a única cópia e foi com `git mv` para `docs/imagens_originais/caca_fundo_original.png`. O README de lá registrava `file_000000007ab4…` como 1672×941, mas a imagem é 1536×1024; corrigido.
+- **Guarda:** `test/fundos_hd_assets_test.dart` agora cobre também `*_fundo.jpg` (pubspec, ≤ 1 MB, ≤ 1672 px, usado em `lib/`) e reprova se algum `*_fundo.png` voltar para `assets/`.
+
 ## 2026-12-02 — docs: INICIO.md fundido no AGENTS.md (sem versão nova)
 - Havia 3 arquivos de entrada (`CLAUDE.md`, `AGENTS.md`, `INICIO.md`) com regras repetidas, e o "Estado atual" do `INICIO.md` parou em v0.102.0/138 testes enquanto o app ia em v0.106.13/253 — confundia quem lia. Agora **`AGENTS.md` é o único arquivo de entrada**: §0–§6 regras (numeração mantida, as skills e docs citam §2/§4/§5/§6), **§7 Estado atual**, **§8 O app (referência)**. `INICIO.md` removido (`git rm`); `CLAUDE.md` só aponta para o AGENTS; `README.md` (que ainda dizia "MVP só com texto, 4 temas") corrigido.
 - **Regra para não repetir:** §7 é item do Definition of Done (§5) — atualizar versão/testes/pendências a cada versão. Entradas antigas da ponte e deste arquivo que citam `INICIO.md` referem-se ao conteúdo que hoje está no AGENTS.md.

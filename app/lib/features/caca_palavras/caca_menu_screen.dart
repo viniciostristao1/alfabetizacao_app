@@ -85,7 +85,7 @@ class _CacaMenuScreenState extends State<CacaMenuScreen> {
           // Fundo ilustrado da categoria (molde ContasMenuScreen).
           Positioned.fill(
             child: Image.asset(
-              'assets/caca/caca_fundo.png',
+              'assets/caca/caca_fundo.jpg',
               fit: BoxFit.cover,
               errorBuilder: (_, _, _) =>
                   const ColoredBox(color: Colors.black),

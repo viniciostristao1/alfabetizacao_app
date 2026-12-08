@@ -7,9 +7,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// T009: o fundo do menu existe no bundle e a tela abre com ele.
 void main() {
-  test('pubspec registra assets/caca/caca_fundo.png', () {
+  test('pubspec registra assets/caca/caca_fundo.jpg', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
-    expect(pubspec.contains('assets/caca/caca_fundo.png'), isTrue);
+    expect(pubspec.contains('assets/caca/caca_fundo.jpg'), isTrue);
   });
 
   testWidgets('menu abre com a imagem de fundo', (tester) async {
@@ -27,7 +27,7 @@ void main() {
         w is Image &&
         w.image is AssetImage &&
         (w.image as AssetImage).assetName ==
-            'assets/caca/caca_fundo.png');
+            'assets/caca/caca_fundo.jpg');
     expect(imagem, findsOneWidget);
     // Menu segue funcional sobre o fundo.
     expect(find.text('JOGAR'), findsOneWidget);

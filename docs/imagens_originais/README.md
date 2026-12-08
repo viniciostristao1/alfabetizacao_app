@@ -15,9 +15,10 @@ Não são usadas diretamente pelo app — são a **fonte** para gerar os assets 
 | `file_000000007a64820e9057a288b79cdc6c.png` (1679×937) | `assets/habitats/mapa_mundi.jpg` | Mapa-múndi HD |
 | `file_000000006ee8820ebe063e4bfb147152.png` (1536×1024) | `assets/alimentos/alimentos_*.png` | Alimentos (4 cenas) |
 | `file_000000004db8820eb74210682d50195d.png` (1536×1024) | `assets/alimentos/alimentos_temas_foto.png` | Alimentos > Temas |
-| `file_000000007ab4820eb2380c8508269598.png` (1672×941) | `assets/contas/contas_fundo.png` | **Contas** fundo |
-| `file_000000003ea0820e924a07e70ac3497a.png` (1672×941) | `assets/home/home_fundo.png` | **Home** fundo |
-| `file_0000000095dc820ead5ca74e8c45cd98.png` (1672×941) | `assets/colecao/colecao_fundo.png` | **Coleções** fundo (4 telas) |
+| `file_000000007ab4820eb2380c8508269598.png` (1536×1024; corrigido em 2026-12-08, antes dizia 1672×941) | `assets/contas/contas_fundo.jpg` (1536×1024, JPG 90, desde a v0.106.19; antes era cópia do PNG) | **Contas** fundo |
+| `file_000000003ea0820e924a07e70ac3497a.png` (1672×941) | `assets/home/home_fundo.jpg` (1672×941, JPG 90, desde a v0.106.19; antes era cópia do PNG) | **Home** fundo |
+| `file_0000000095dc820ead5ca74e8c45cd98.png` (1672×941) | `assets/colecao/colecao_fundo.jpg` (1672×941, JPG 90, desde a v0.106.19; antes era cópia do PNG) | **Coleções** fundo (4 telas) |
+| `caca_fundo_original.png` (1870×841; até a v0.106.18 era o próprio asset `caca_fundo.png`, sha256 `c65eb273783c94dd…`) | `assets/caca/caca_fundo.jpg` (1672×752, JPG 90, desde a v0.106.19) | **Caça-Palavras** fundo do menu |
 | `file_00000000ff68820e9e7731c40e35d12c.png` (1536×1024) | `assets/habitats/habitat_*.jpg` (6× 512×512) | **Animais** habitats com gutters removidos |
 | `fundos_hd_niveis/objetos_facil_original.png` (upload `file_00000000c0488…`) (1870×841) | `assets/objetos/objetos_facil_hd.jpg` (1672×751, JPG 90) | **Objetos › Fácil** fundo do Estudo (HD) |
 | `fundos_hd_niveis/objetos_medio_original.png` (upload `file_000000002b308…`) (1869×842) | `assets/objetos/objetos_medio_hd.jpg` (1672×753, JPG 90) | **Objetos › Médio** fundo do Estudo (HD) |

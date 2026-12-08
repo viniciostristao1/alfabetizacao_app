@@ -116,7 +116,7 @@ class _ColecaoAlimentosScreenState extends State<ColecaoAlimentosScreen> {
         children: [
           Positioned.fill(
             child: Image.asset(
-              'assets/colecao/colecao_fundo.png',
+              'assets/colecao/colecao_fundo.jpg',
               fit: BoxFit.cover,
               errorBuilder: (_, _, _) => const ColoredBox(color: Colors.black),
             ),

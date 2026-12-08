@@ -68,7 +68,7 @@ class ContasMenuScreen extends StatelessWidget {
         children: [
           Positioned.fill(
             child: Image.asset(
-              'assets/contas/contas_fundo.png',
+              'assets/contas/contas_fundo.jpg',
               fit: BoxFit.cover,
               errorBuilder: (_, _, _) => const ColoredBox(color: Colors.black),
             ),

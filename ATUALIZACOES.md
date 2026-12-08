@@ -2,6 +2,9 @@
 
 Mudanças visíveis para o usuário. Topo = mais recente.
 
+## v0.106.19 (2026-12-08)
+- **App mais leve:** os fundos da tela inicial, das Contas, do Caça-Palavras e das Coleções agora são guardados num formato mais compacto (JPG). O aplicativo ficou cerca de 8 MB menor e as imagens continuam as mesmas.
+
 ## v0.106.18 (2026-12-03)
 - **Animais › Aves e Fazenda com fundo em alta qualidade:** o fundo das palavras e frases de Aves e Fazenda agora é a fazenda com o celeiro vermelho, a vaca, o porco, o cavalo, a ovelha, o galo, os patinhos e as aves no poleiro, nítida e no formato da tela deitada. Os cinco habitats de Animais já têm fundo HD.
 

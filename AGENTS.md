@@ -120,18 +120,21 @@ saíram do repo (estão no histórico do git).
 
 ## 7. Estado atual (atualizar a cada versão — item do §5)
 
-**Atualizado em 2026-12-02 · versão `0.106.18+171`** (pubspec + `kVersao` iguais) · `flutter analyze
-lib/ test/` limpo · **270 testes** (37 arquivos em `app/test/`).
-- **Publicado:** release `v0.106.18` (APK universal, link perene no §4). Último commit de
+**Atualizado em 2026-12-08 · versão `0.106.19+172`** (pubspec + `kVersao` iguais) · `flutter analyze
+lib/ test/` limpo · **275 testes** (39 arquivos `*_test.dart` em `app/test/`).
+- **Publicado:** release `v0.106.19` (APK universal, link perene no §4): os 4 fundos de tela em JPG 90,
+  APK cerca de 8 MB menor. Último commit de
   tooling/docs sem versão nova: 2026-12-08, ponte com a Muse desativada (saíram `scripts/ponte.sh`
   e a skill `ponte-muse`); antes, `scripts/imagem_hd.py`, skills e teste genérico dos fundos HD.
 - **Fundos HD por nível (JPG 90, 1672 px, `*_hd.jpg`) já integrados:** Objetos (Fácil/Médio/Difícil),
   Alimentos (3), Espaço (3), Futebol (3), Animais (5 habitats). **Falta:** Nomes (3 níveis)
   (aguardam imagens do usuário). Tabela completa e pendências → `IMAGENS.md`.
-- **Decisão em aberto (pergunta ao usuário desde a ponte T009):** converter `caca_fundo.png`,
-  `contas_fundo`, `home_fundo`, `colecao_fundo` (PNG de 2–3 MB) para JPG 90 (~−8 MB no APK).
+- **Fundos de tela em JPG (decidido pelo usuário em 2026-12-08, v0.106.19):** `home_fundo`, `contas_fundo`,
+  `caca_fundo` e `colecao_fundo` viraram JPG 90 (−8,3 MB de assets); a guarda `fundos_hd_assets_test`
+  reprova se um `*_fundo.png` voltar. Nenhuma decisão em aberto com o usuário.
 - **Ponte com a Muse:** desativada em 2026-12-08 (§6); a última entrada foi a T012 (arquivo no Drive, só histórico).
-- **Para o usuário testar:** APK v0.106.18 no aparelho (fundo HD nos 5 habitats de Animais; ajuste de moedas ao tocar no selo; HD de Objetos, Alimentos, Espaço, Futebol, Animais Ártico/Savana/Selva/Aquático; Home com cards semitransparentes).
+- **Para o usuário testar:** APK v0.106.19 no aparelho: Home, Contas, Caça-Palavras e Coleções devem
+  parecer iguais (agora em JPG). Da v0.106.18 para trás: (fundo HD nos 5 habitats de Animais; ajuste de moedas ao tocar no selo; HD de Objetos, Alimentos, Espaço, Futebol, Animais Ártico/Savana/Selva/Aquático; Home com cards semitransparentes).
 
 ## 8. O app — referência
 

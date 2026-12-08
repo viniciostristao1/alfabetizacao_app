@@ -4,7 +4,7 @@ publish_to: 'none'
 
 # versionName+versionCode. Ex.: 0.1.0+1 → versionName "0.1.0", versionCode 1.
 # O +N (versionCode) TEM de crescer a cada release.
-version: 0.106.18+171
+version: 0.106.19+172
 
 environment:
   sdk: ^3.12.2
@@ -80,10 +80,10 @@ flutter:
     - assets/futebol/futebol_dificil_hd.jpg
     - assets/futebol/futebol_temas.png
     - assets/futebol/futebol_campo.png
-    - assets/contas/contas_fundo.png
-    - assets/caca/caca_fundo.png
-    - assets/home/home_fundo.png
-    - assets/colecao/colecao_fundo.png
+    - assets/contas/contas_fundo.jpg
+    - assets/caca/caca_fundo.jpg
+    - assets/home/home_fundo.jpg
+    - assets/colecao/colecao_fundo.jpg
     - assets/historinhas/gato_esperto_1.jpg
     - assets/historinhas/gato_esperto_2.jpg
     - assets/historinhas/gato_esperto_3.jpg
