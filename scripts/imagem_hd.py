@@ -152,7 +152,7 @@ def main():
     print(" [ ] teste de widget do nível (molde: app/test/espaco_hd_test.dart) — o de asset é genérico")
     print(" [ ] versão (pubspec + util/versao.dart), ATUALIZACOES.md, APRENDIZADOS.md")
     print(" [ ] flutter analyze + flutter test (PROTOCOLO_VPS: 1 por vez, --concurrency=1)")
-    print(" [ ] commit local; publicar só com 'pode executar' (skill publicar-davi); ponte (skill ponte-muse)")
+    print(" [ ] commit local; publicar só com 'pode executar' (skill publicar-davi); §7 do AGENTS.md em dia")
 
 
 if __name__ == "__main__":

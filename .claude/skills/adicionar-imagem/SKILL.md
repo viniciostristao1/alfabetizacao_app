@@ -19,4 +19,4 @@ Ler antes: `IMAGENS.md` (convenções) e `AGENTS.md` (fluxo/versão).
    de Pendências; imagem que NÃO é fundo de nível (Temas, Home, Contas…) segue `IMAGENS.md` à mão.
 7. Capturas de verificação (se fizer) em `docs/screenshots/<versao>/`.
 8. Testes: o de asset é **genérico** (`test/fundos_hd_assets_test.dart` pega qualquer `*_hd.jpg`: pubspec, ≤1 MB, ≤1672 px, usado no código); acrescente só o teste de widget do nível (molde `test/espaco_hd_test.dart`). `flutter analyze lib/ test/` + `flutter test --concurrency=1` (um por vez — PROTOCOLO_VPS), bump de versão (pubspec + `util/versao.dart`), ATUALIZACOES/APRENDIZADOS.
-9. Commit local. **Push/release só com "pode executar"** → skill `publicar-davi` (entrega o link direto do .apk + nome, versão, arquitetura). Registrar na ponte → skill `ponte-muse`.
+9. Commit local. **Push/release só com "pode executar"** → skill `publicar-davi` (entrega o link direto do .apk + nome, versão, arquitetura). Atualizar o §7 do `AGENTS.md`.

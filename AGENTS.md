@@ -7,15 +7,15 @@ aponta para cá.
 
 App **Flutter** para uma **criança aprender a ler**: bem simples, tema **escuro**, offline.
 Mapa deste arquivo: §0 ordem de leitura · §1 regras de ouro · §2 código · §3 verificação ·
-§4 versão/release · §5 Definition of Done · §6 ponte com a Muse · **§7 estado atual** ·
+§4 versão/release · §5 Definition of Done · §6 canal externo (desativado) · **§7 estado atual** ·
 **§8 o app (referência)**.
 
 ## 0. Ordem de leitura (sempre)
 1. **Este `AGENTS.md` inteiro** (§0–§8) — regras, estado atual (§7) e o que é o app (§8).
-2. **Ao abrir a sessão: `scripts/ponte.sh ler`** e conferir com `git log` (§6) — a ponte é a única
-   memória entre sessões.
-3. [`.claude/skills/`](.claude/skills/) — **ler a descrição das 4 skills antes de agir**
-   (`publicar-davi`, `ponte-muse`, `adicionar-imagem`, `fundos-do-app`).
+2. **Ao abrir a sessão:** `git pull`, `git log` e o §7 (estado atual) — é a memória entre sessões
+   (a ponte com a Muse foi desativada em 2026-12-08, §6).
+3. [`.claude/skills/`](.claude/skills/) — **ler a descrição das 3 skills antes de agir**
+   (`publicar-davi`, `adicionar-imagem`, `fundos-do-app`).
 4. [`ARQUITETURA.md`](ARQUITETURA.md) — padrões (como adicionar tela/palavra/subcategoria).
 5. [`NOVA_CATEGORIA.md`](NOVA_CATEGORIA.md) — **processo fechado p/ criar categoria
    completa de palavras** (Fácil/Médio/Difícil + Temas + Selecionar + Coleção). Ler INTEIRO
@@ -44,12 +44,11 @@ Mapa deste arquivo: §0 ordem de leitura · §1 regras de ouro · §2 código ·
 - **Não** apagar/editar arquivos sem necessidade; derive/adicione.
 - **Nunca commitar segredos** de assinatura (`*.jks`, `key.properties`) — já no `.gitignore`.
 - **Skills do projeto (`.claude/skills/`) são o jeito PADRÃO de fazer estas tarefas — use-as, não
-  refaça à mão:** `publicar-davi` (versão/CI/release/link), `ponte-muse` (ponte com a Muse, §6),
+  refaça à mão:** `publicar-davi` (versão/CI/release/link),
   `adicionar-imagem` + `fundos-do-app` (imagens/fundos). Se uma skill divergir deste arquivo, vale
   este arquivo — e a skill deve ser corrigida na mesma hora.
-- **Registrar na ponte (§6) é obrigatório** ao começar a sessão (ler) e ao fim de cada bloco
-  (PLANO/EXECUTADO/PENDENCIA/PERGUNTA) e de cada publicação — via `scripts/ponte.sh`. **Nunca**
-  dizer "registrado" sem `UPLOAD CONFERIDO` na saída.
+- **Sem ponte com a Muse** (desativada em 2026-12-08, §6): não usar `rclone`/Drive para registrar a
+  sessão. Pergunta ao usuário vai na conversa e, se ficar em aberto, no §7.
 - **Verificação local segue o `PROTOCOLO_VPS.md`**: `free -h`, um comando `flutter` por vez,
   `flutter test --concurrency=1`.
 - **Público = criança.** UI simples, texto grande, nada de fluxo confuso; erro **nunca**
@@ -105,51 +104,33 @@ Rodar como root só emite um aviso; funciona. **Não** rode `flutter build apk` 
 - [ ] `flutter analyze lib/ test/` limpo e `flutter test` verde.
 - [ ] Texto de UI em pt-BR; cores via `AppColors`/enums; nada fora de `/root/alfabetizacao_app/`.
 - [ ] Se mexeu no banco de palavras: sílabas corretas (2–4), sem duplicata; teste passa.
-- [ ] Entrada na ponte (`ponte-muse`) com **UPLOAD CONFERIDO** (início da sessão: ler; fim do bloco: EXECUTADO).
+- [ ] Commit + push feitos (a memória entre sessões é o `git log` + §7 + `APRENDIZADOS`).
 - [ ] Se mexeu em imagem/fundo: seguiu `IMAGENS.md` (original em `docs/imagens_originais/`, derivado JPG 90 no pubspec, raiz do repo limpa, teste do asset).
 - [ ] Versão subida (`pubspec.yaml` + `versao.dart`) se a mudança é visível.
 - [ ] 1 linha em `ATUALIZACOES.md` (se visível) + nota em `APRENDIZADOS.md`.
 - [ ] **§7 "Estado atual" deste arquivo atualizado** (versão, nº de testes, pendências, data) — foi o que deixou o antigo INICIO.md em v0.102.0 quando o app já ia em v0.106.
 
-## 6. Ponte com a Muse (Drive)
+## 6. Canal externo — ponte com a Muse DESATIVADA (2026-12-08)
 
-Canal entre a IA-VPS (aqui) e a Muse (chat do Claude, que responde ao Vinicios).
-(a) O que e: arquivo `gdrive:Muse/ponte_jogo_do_davi/ponte_jogo_do_davi.md`
-(id `1BpXcDxJiXjukT8tfhKq-bgAnvlko_mdk`). A IA-VPS escreve; a Muse le o fim
-e responde no chat; o Vinicios cola a resposta no terminal.
-(b) Procedimento seguro de escrita com rclone (sempre, uma etapa por vez):
-baixar de novo antes de editar; guardar copia de seguranca com data e hora em
-`/tmp`; conferir tamanho e ModTime; acrescentar SO no fim; subir; baixar de
-novo e conferir que o fim e o que voce escreveu.
-(c) Regra: TODA entrada (PLANO, EXECUTADO, PENDENCIA) sobe para o Drive no
-mesmo momento em que aparece no terminal. Nunca dizer "registrado na ponte"
-sem ter conferido o upload (tamanho novo + fim do arquivo baixado de novo).
-(d) Formato: cabecalho `### [AAAA-MM-DD HH:MM] Tnnn · PLANO/EXECUTADO/PENDENCIA`
-(UTF-8, sem emoji, hora de Brasilia via `TZ=America/Sao_Paulo date +"%Y-%m-%d %H:%M"`);
-no EXECUTADO, checklist com `[FEITO AAAA-MM-DD HH:MM]`, `[PENDENTE]` ou
-`[NAO FEITO: motivo]`, alem de commits, testes, versao, link do .apk e
-"O que ainda falta". Nunca gravar senhas, chaves ou dados pessoais.
-(e) Se o rclone falhar: dizer claramente no terminal que o upload falhou e
-seguir (sem fingir registro).
-(f) A ponte e a UNICA fonte do que foi feito entre sessoes: ao retomar, ler o
-fim dela e conferir com `git log`.
-(g) **Ferramenta:** `scripts/ponte.sh ler|cabecalho|anexar` (skill `ponte-muse`) faz os passos
-(b) e a conferencia (c) automaticamente (baixa de novo, backup em /tmp, so no fim, sha256).
-Nao editar o arquivo do Drive de outro jeito.
+**Não se aplica mais.** Por decisão do usuário (2026-12-08), ideias e decisões são conversadas direto
+com o Claude Code (Remote Control), sem a Muse no Drive. A memória entre sessões é o `git log` + §7 +
+`APRENDIZADOS.md`/`ATUALIZACOES.md` (+ a ficha do projeto na memória do Claude Code). O arquivo antigo
+da ponte (até a entrada T012) fica no Drive só como histórico; `scripts/ponte.sh` e a skill `ponte-muse`
+saíram do repo (estão no histórico do git).
 
 ## 7. Estado atual (atualizar a cada versão — item do §5)
 
 **Atualizado em 2026-12-02 · versão `0.106.18+171`** (pubspec + `kVersao` iguais) · `flutter analyze
 lib/ test/` limpo · **270 testes** (37 arquivos em `app/test/`).
 - **Publicado:** release `v0.106.18` (APK universal, link perene no §4). Último commit de
-  tooling/docs sem versão nova: ferramentas (`scripts/ponte.sh`, `scripts/imagem_hd.py`), skills e
-  teste genérico dos fundos HD.
+  tooling/docs sem versão nova: 2026-12-08, ponte com a Muse desativada (saíram `scripts/ponte.sh`
+  e a skill `ponte-muse`); antes, `scripts/imagem_hd.py`, skills e teste genérico dos fundos HD.
 - **Fundos HD por nível (JPG 90, 1672 px, `*_hd.jpg`) já integrados:** Objetos (Fácil/Médio/Difícil),
   Alimentos (3), Espaço (3), Futebol (3), Animais (5 habitats). **Falta:** Nomes (3 níveis)
   (aguardam imagens do usuário). Tabela completa e pendências → `IMAGENS.md`.
 - **Decisão em aberto (pergunta ao usuário desde a ponte T009):** converter `caca_fundo.png`,
   `contas_fundo`, `home_fundo`, `colecao_fundo` (PNG de 2–3 MB) para JPG 90 (~−8 MB no APK).
-- **Ponte com a Muse:** última entrada T012 (próxima livre T013) — confirme com `scripts/ponte.sh ler`.
+- **Ponte com a Muse:** desativada em 2026-12-08 (§6); a última entrada foi a T012 (arquivo no Drive, só histórico).
 - **Para o usuário testar:** APK v0.106.18 no aparelho (fundo HD nos 5 habitats de Animais; ajuste de moedas ao tocar no selo; HD de Objetos, Alimentos, Espaço, Futebol, Animais Ártico/Savana/Selva/Aquático; Home com cards semitransparentes).
 
 ## 8. O app — referência

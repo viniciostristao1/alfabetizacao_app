@@ -1,6 +1,6 @@
 ---
 name: publicar-davi
-description: Publica uma versão nova do app Primeiras Palavras / JOGO DO DAVI (/root/alfabetizacao_app) com todas as checagens — protocolo da VPS, analyze + suíte inteira, versão sincronizada (pubspec + versao.dart), ATUALIZACOES/APRENDIZADOS, commit, push, CI verde, release.sh, conferência do APK baixado e entrega do link direto do .apk com nome, versão e arquitetura, mais o registro na ponte com a Muse. Usar ao terminar uma mudança visível e o usuário pedir "publica", "gera o apk", "solta a versão", "manda o link", "pode executar" (da publicação). Não usar para mudança só de documentação (essa é só commit+push, sem versão, sem release) nem para republicar tag já existente sem ordem explícita (ver PROTOCOLO_VPS §3).
+description: Publica uma versão nova do app Primeiras Palavras / JOGO DO DAVI (/root/alfabetizacao_app) com todas as checagens — protocolo da VPS, analyze + suíte inteira, versão sincronizada (pubspec + versao.dart), ATUALIZACOES/APRENDIZADOS, commit, push, CI verde, release.sh, conferência do APK baixado e entrega do link direto do .apk com nome, versão e arquitetura. Usar ao terminar uma mudança visível e o usuário pedir "publica", "gera o apk", "solta a versão", "manda o link", "pode executar" (da publicação). Não usar para mudança só de documentação (essa é só commit+push, sem versão, sem release) nem para republicar tag já existente sem ordem explícita (ver PROTOCOLO_VPS §3).
 ---
 
 # Publicar — Primeiras Palavras
@@ -10,7 +10,7 @@ amarra a ordem e as armadilhas — se divergir do AGENTS, vale o AGENTS (e conse
 
 ## 0. Portão
 - Mudança **só de documentação/skills/scripts**? → `git add` + commit + push, **sem** versão, **sem**
-  release (o CI só builda com mudança em `app/**`). Registrar na ponte (skill `ponte-muse`). Fim.
+  release (o CI só builda com mudança em `app/**`). Fim.
 - Há mudança em `app/**`? Só publicar com **"pode executar"** (ou pedido explícito: "gera o apk",
   "publica", "manda o link"). A autorização vale **para aquela publicação**; a próxima pede de novo.
   Sem isso: commit **local** e parar.
@@ -45,9 +45,9 @@ amarra a ordem e as armadilhas — se divergir do AGENTS, vale o AGENTS (e conse
 4. Baixar o `.apk` versionado (scratchpad) e abrir como zip (`python3 -I`): ABIs em `lib/`
    (esperado: arm64-v8a, armeabi-v7a, x86_64 = **universal**) e os assets novos presentes.
 
-## 5. Ponte (obrigatório antes de dizer "concluído")
-Skill `ponte-muse`: EXECUTADO com `(publicacao vX.Y.Z)`, commits, testes, versão, link, o que falta.
-Só vale com **`UPLOAD CONFERIDO`**.
+## 5. Estado atual (antes de dizer "concluído")
+`AGENTS.md` §7 com versão, nº de testes, data e o que falta (commit + push só de docs; não dispara a CI).
+A ponte com a Muse foi desativada em 2026-12-08.
 
 ## 6. Entrega ao usuário (sempre esta forma)
 Terminar com: link direto do `.apk` (**o arquivo**, não a página de releases) —
@@ -58,4 +58,4 @@ vistas no APK) e tamanho. Se não conseguir gerar o link, dizer isso **clarament
 ## Nunca
 - Publicar sem a autorização do item 0; `flutter build apk` local; apagar/reescrever tag publicada sem ordem.
 - Trocar `app/android/app/debug.keystore` (assinatura estável; trocar quebra o update por cima).
-- Cortar release com CI não verde; declarar "ponte registrada" sem conferir o upload.
+- Cortar release com CI não verde.
