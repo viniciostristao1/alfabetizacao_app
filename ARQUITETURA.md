@@ -43,37 +43,46 @@ Palavra(['ca', 'va', 'lo'], Categoria.animais, sub: 'terrestre'),
 - Nomes próprios: inicial maiúscula nas sílabas (`['Da', 'vi']`) — a tela deixa tudo em
   CAIXA ALTA na exibição, mas o dado guarda a forma correta (útil p/ o futuro).
 - **Cada palavra nova exige 1 frase** em `services/banco_frases.dart` (chave `categoria|texto|tema|habitat|regiao`; 3–7 palavras, contendo a palavra-alvo; sem duplicata) — o `banco_frases_test` reprova palavra sem frase e frase órfã. Processo completo: `NOVA_CATEGORIA.md` §3.
-- Rode `flutter test` — o teste reprova sílaba vazia, palavra com nº de sílabas fora de 2–4,
-  duplicata na mesma categoria+nível, e `sub` fora do conjunto previsto.
+- Rode a suíte (`flutter test --concurrency=1`, pelo `PROTOCOLO_VPS.md`). O teste reprova:
+  - sílaba vazia;
+  - palavra com nº de sílabas fora de 1–6 (com 5 ou 6, fica sem nível e só entra por Temas e Selecionar);
+  - duplicata na mesma categoria+nível;
+  - `sub` fora do conjunto previsto.
 
 ## ➕ Ativar as SUBCATEGORIAS (fase futura)
 O campo `sub` **já existe e já vem preenchido**:
 - animais: `aquatico` | `terrestre` | `voador`
 - nomes: `menino` | `menina`
 - objetos: `casa` | `rua`
-Para usar: entre a HomeScreen e a NivelScreen (ou dentro da NivelScreen), adicione um filtro
-por `sub` e passe-o ao `palavrasDe(...)` (crie uma variante que também filtre por `sub`).
+Para usar: no menu da categoria, antes de abrir o Estudo (o `NivelScreen` genérico está
+aposentado), adicione um filtro por `sub` e passe-o ao `palavrasDe(...)` (crie uma variante que
+também filtre por `sub`).
 Nenhuma reescrita do banco é necessária.
 
 ## ➕ Adicionar/trocar IMAGEM ou FUNDO
 Ver [`IMAGENS.md`](IMAGENS.md) (convenções + tabela de fundos) e as skills `adicionar-imagem` / `fundos-do-app`. Palavra não tem imagem; o fundo é por nível (`fundoImagem` do `EstudoScreen`).
 
 ## ➕ Adicionar uma TELA/feature
-- Pasta `features/<x>/`, tela `StatelessWidget`/`StatefulWidget` (ou `ConsumerWidget` quando
-  precisar de Riverpod, ex.: ler moedas/troféus).
+- Pasta `features/<x>/`, tela `StatelessWidget` ou `StatefulWidget`. Dados e persistência ficam
+  num serviço em `services/` (ex.: XP e moedas em `ProgressoRepository`). O Riverpod está montado,
+  mas sem uso (AGENTS §2).
 - Navegação por `Navigator.push(MaterialPageRoute(...))`.
-- Se a tela precisar girar, siga o molde da EstudoScreen (força no `initState`, restaura no `dispose`).
+- O app todo é deitado (`main.dart`). Se uma tela precisar forçar a orientação, siga o molde da
+  EstudoScreen: paisagem no `initState` e de novo no `dispose`.
 
-## Gamificação (quando entrar) — molde sugerido
-- Um `services/progresso_repository.dart` com Riverpod + `shared_preferences` (fonte da verdade
-  local): moedas, troféus, palavras já vistas. É o primeiro uso real do Riverpod/persistência.
-- Ganho de moeda/troféu é evento de UI (ex.: terminar um nível) — dispare no `.notifier`.
+## Gamificação (feita na v0.10.0)
+- `services/progresso_repository.dart` com `shared_preferences` (fonte da verdade local): XP, moedas,
+  acertos e erros. As chaves têm sufixo `_v1`; renomear apaga o progresso no aparelho (AGENTS §2).
+- Ganho de moeda é evento de UI (ex.: acerto, fim de fase): a tela chama o serviço
+  (`ProgressoRepository.registrarAcerto`).
 
-## Modo Microfone (quando entrar) — ver IDEIAS
+## Modo Microfone (feito na v0.77.0) — ver IDEIAS
 - `speech_to_text` (ouvir a criança) + `flutter_tts` (falar a palavra ao errar). Permissão de
   microfone no `AndroidManifest`. Matching **tolerante** (sem acento, distância curta).
-  **3 tentativas**; nunca trava. Ficará em `services/voz.dart` + um modo/feature próprio.
+  **3 tentativas**; nunca trava. Está em `services/voz.dart` (ouvir) e `services/reconhecimento.dart`
+  (comparação), ligado na `EstudoScreen`.
 
 ## Tema
 - Tema **escuro único** por enquanto (`theme/app_theme.dart` → `buildAppTheme()`), lido via
-  `AppColors`. Um seletor claro/escuro pode entrar depois; por isso as telas nunca fixam cor.
+  `AppColors`. Um seletor claro/escuro pode entrar depois; por isso cor nova vai para o `AppColors`
+  (ainda há cor solta antiga nas telas: AGENTS §2).

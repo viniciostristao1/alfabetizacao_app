@@ -2,6 +2,34 @@
 
 Ordem ≈ prioridade conversada. Nada aqui está pronto; é roteiro.
 
+## 🎬 Animações — prioridade do dono (2026-12-11)
+Pedido: "Pretendo fazer animações, não sei ainda como, mas só penso em animações, tanto na parte do
+temas em cada categoria quanto em algum outro lugar."
+
+**Já existe** (tudo em código, sem pacote de animação no `pubspec`):
+- anéis e botões que pulsam (Temas, Futebol, mapa-múndi);
+- confete;
+- baú do fim de fase;
+- "+1" que sobe;
+- acordeão das Configurações.
+
+**Antes da 1ª animação nova:**
+1. **Juntar as 4 telas de Temas** (Objetos, Alimentos, Espaço, Nomes; de 64 a 84% iguais) numa só, com a suíte provando que nada mudou (regra de reorganizar: `AGENTS.md` §1). Sem isso, cada animação dos Temas é feita 4 vezes. Na junção, o controle do anel nasce no `initState` (`AGENTS.md` §2).
+   - Conferir também o caminho do Objetos. Pela conta do código, cada trecho começa meia faixa à direita do seu anel: o anel fica no meio da faixa (`app/lib/features/objetos/temas_screen.dart:147`) e o trecho começa na borda dela (`:366`). Não foi visto na tela (HIPÓTESE, 2026-12-11); olhar numa prévia PNG antes de juntar.
+2. **Conferência que não depende do dono:**
+   - teste que mede a animação em tempos fixos;
+   - prévia em quadros PNG (armadilhas do jeito de capturar no `AGENTS.md` §2).
+3. **Peso:** as 4 fotos dos Temas são PNG de 2,6 a 2,9 MB, sem transparência. Passar para JPG 90, como os fundos de tela na v0.106.19.
+
+**Jeito (o dono escolhe; houve uma página de ideias em 2026-12-11):**
+1. **Animar em código a arte que o dono gera no ChatGPT:** mexer, pular, brilhar, faíscas, camadas. Não pede pacote nem pesa no APK, e dá para testar na VPS. Sugestão para começar.
+2. **Animação pronta em arquivo** (Lottie ou Rive): para personagem que se mexe de verdade. Pede pacote novo e arquivos de outra ferramenta, com licença a conferir.
+3. **Vídeo curto gerado por IA, em loop:** pesa no APK e não se controla por código.
+
+**Não propor:** redesenhar a arte em código (`IMPOSSIVEL.md`).
+
+**Skill de animação:** só depois da 2ª animação feita, com o jeito escolhido (Bíblia dos projetos: skill é para tarefa que se repete).
+
 ## 🎤 Fase 2 — Modo Microfone — FEITO (v0.77.0), calibração pendente no aparelho
 A criança **fala** a palavra; o app reconhece se **acertou**.
 - ✅ **v0.77.0:** botão **🎤 Falar** na `EstudoScreen` (só nos modos de palavra inteira). O mic

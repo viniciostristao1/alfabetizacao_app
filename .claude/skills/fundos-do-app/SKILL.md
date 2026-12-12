@@ -1,6 +1,6 @@
 ---
 name: fundos-do-app
-description: Mapa dos fundos de tela do Primeiras Palavras (/root/alfabetizacao_app) — onde cada fundo é definido, quais existem por categoria e como trocar ou adicionar um. Usar quando o usuário pedir para trocar/adicionar fundo, "imagem atrás do nível" ou perguntar de onde vem o fundo de uma tela.
+description: Mapa dos fundos de tela do Primeiras Palavras. Mostra onde cada fundo é escolhido, quais existem por categoria e como trocar ou pôr fundo numa tela. Usar para saber de onde vem o fundo de uma tela ou para trocá-lo por uma imagem que já está no app. Não usar para integrar imagem nova que o dono subiu (adicionar-imagem) nem para publicar (publicar-davi).
 ---
 
 Fonte da verdade: tabela "Como cada fundo é escolhido" em `IMAGENS.md` (manter atualizada ao mudar algo).

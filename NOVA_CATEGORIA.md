@@ -70,7 +70,9 @@ Não comece sem isso (foi o que travou/voltou nas versões do Espaço):
   tema com frase própria — só faça isso se o tema precisar de frase diferente.)
 
 ## 8. Temas (tela) — `app/lib/features/xxx/xxx_temas_screen.dart`
-- Molde `NomesTemasScreen`: foto `BoxFit.fill` com `LayoutBuilder` + aspect,
+- Molde `EspacoTemasScreen` (o único que cria o controle do anel no `initState`;
+  Nomes, Objetos e Alimentos ainda usam o `late final` preguiçoso, ver `AGENTS.md` §2.
+  Se as telas de Temas já foram juntadas numa só, use a tela comum): foto `BoxFit.fill` com `LayoutBuilder` + aspect,
   **4 anéis em zigue-zague** (`x = w/5*(i+1)`, `y` alternando 0.62/0.40) com
   `_Caminho...Painter` neon entre eles, anel da próxima fase **pulsante**.
 - **5 botões embaixo** (`FittedBox scaleDown`): `VOLTAR XXX` (pop),

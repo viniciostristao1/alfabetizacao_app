@@ -1,6 +1,6 @@
 ---
 name: adicionar-imagem
-description: Integra uma imagem nova enviada pelo usuário no repo do Primeiras Palavras (/root/alfabetizacao_app) — detecta uploads soltos na raiz, identifica o conteúdo, comprime, move o original, registra no pubspec e liga ao nível/tela, com teste. Usar quando o usuário disser que colocou/subiu uma imagem no repositório ou pedir "usa essa imagem".
+description: Integra no Primeiras Palavras uma imagem que o dono subiu no repositório. Identifica o conteúdo, gera o JPG 90, move o original, registra no pubspec e liga ao nível ou à tela, com teste. Usar quando o dono disser que subiu uma imagem ou pedir para usar uma imagem nova. Não usar para só descobrir onde um fundo é escolhido (fundos-do-app) nem para publicar (publicar-davi).
 ---
 
 Ler antes: `IMAGENS.md` (convenções) e `AGENTS.md` (fluxo/versão).
@@ -19,4 +19,4 @@ Ler antes: `IMAGENS.md` (convenções) e `AGENTS.md` (fluxo/versão).
    de Pendências; imagem que NÃO é fundo de nível (Temas, Home, Contas…) segue `IMAGENS.md` à mão.
 7. Capturas de verificação (se fizer) em `docs/screenshots/<versao>/`.
 8. Testes: o de asset é **genérico** (`test/fundos_hd_assets_test.dart` pega qualquer `*_hd.jpg`: pubspec, ≤1 MB, ≤1672 px, usado no código); acrescente só o teste de widget do nível (molde `test/espaco_hd_test.dart`). `flutter analyze lib/ test/` + `flutter test --concurrency=1` (um por vez — PROTOCOLO_VPS), bump de versão (pubspec + `util/versao.dart`), ATUALIZACOES/APRENDIZADOS.
-9. Commit local. **Push/release só com "pode executar"** → skill `publicar-davi` (entrega o link direto do .apk + nome, versão, arquitetura). Atualizar o §7 do `AGENTS.md`.
+9. Atualizar o §7 do `AGENTS.md`; `python3 scripts/guarda_docs.py` tem de imprimir "ok". Commit local, por caminho. **Push e release só com "pode executar"** (AGENTS §4) → skill `publicar-davi` (entrega o link direto do .apk + nome, versão, arquitetura).

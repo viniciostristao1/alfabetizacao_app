@@ -1,6 +1,6 @@
 ---
 name: publicar-davi
-description: Publica uma versão nova do app Primeiras Palavras / JOGO DO DAVI (/root/alfabetizacao_app) com todas as checagens — protocolo da VPS, analyze + suíte inteira, versão sincronizada (pubspec + versao.dart), ATUALIZACOES/APRENDIZADOS, commit, push, CI verde, release.sh, conferência do APK baixado e entrega do link direto do .apk com nome, versão e arquitetura. Usar ao terminar uma mudança visível e o usuário pedir "publica", "gera o apk", "solta a versão", "manda o link", "pode executar" (da publicação). Não usar para mudança só de documentação (essa é só commit+push, sem versão, sem release) nem para republicar tag já existente sem ordem explícita (ver PROTOCOLO_VPS §3).
+description: Publica uma versão nova do Primeiras Palavras (Jogo do Davi) com as conferências do PROTOCOLO_VPS, versão sincronizada, docs, push, CI verde, release.sh, conferência do APK baixado e entrega do link direto. Usar quando o dono der o "pode executar" ou pedir para publicar uma mudança do app. Não usar para mudança só de documentação, skills ou scripts (commit e push, sem versão) nem para republicar uma tag já publicada sem ordem (PROTOCOLO_VPS §3).
 ---
 
 # Publicar — Primeiras Palavras
@@ -31,7 +31,7 @@ amarra a ordem e as armadilhas — se divergir do AGENTS, vale o AGENTS (e conse
   `APRENDIZADOS.md` (topo). Se mexeu em imagem/fundo: `IMAGENS.md` em dia.
 
 ## 3. Commit, push, CI
-1. `git add -A && git commit` (mensagem `vX.Y.Z — resumo`; termine com a linha de atribuição do ambiente).
+1. `git add <caminhos do diff>` e `git commit` (mensagem `vX.Y.Z — resumo`; termine com a linha de atribuição do ambiente). Nunca adicionar tudo de uma vez: o repositório é público e levaria segredo, build ou mudança de outra sessão (AGENTS §4).
 2. `git pull --rebase` se o remoto tiver commits novos (uploads de imagem do usuário entram assim); rodar de novo a verificação se mudou algo em `app/**`.
 3. `git push`; achar o run do commit: `gh run list -L3 --json databaseId,headSha,status,displayTitle`.
 4. `gh run watch <id> --exit-status` (se estourar o tempo da ferramenta, repita; **não** corte release
@@ -46,8 +46,9 @@ amarra a ordem e as armadilhas — se divergir do AGENTS, vale o AGENTS (e conse
    (esperado: arm64-v8a, armeabi-v7a, x86_64 = **universal**) e os assets novos presentes.
 
 ## 5. Estado atual (antes de dizer "concluído")
-`AGENTS.md` §7 com versão, nº de testes, data e o que falta (commit + push só de docs; não dispara a CI).
-A ponte com a Muse foi desativada em 2026-12-08.
+`AGENTS.md` §7 com versão, nº de testes, data e o que falta. `python3 scripts/guarda_docs.py` tem de
+imprimir "ok" (confere, entre outras coisas, a versão do §7 contra o `pubspec`). Depois, commit e push
+só de docs, que não dispara a CI.
 
 ## 6. Entrega ao usuário (sempre esta forma)
 Terminar com: link direto do `.apk` (**o arquivo**, não a página de releases) —
