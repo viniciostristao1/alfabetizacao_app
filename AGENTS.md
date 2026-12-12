@@ -52,7 +52,7 @@ Mapa: §0 ordem de leitura · §1 regras de ouro · §2 código, armadilhas e l�
 - **Pode reorganizar o código** (decisão do dono, 2026-12-11):
   - vale juntar o que se repete, extrair widget comum, mover e renomear;
   - a prova é a suíte inteira verde antes e depois, mostrando que o comportamento não mudou;
-  - primeiro uso combinado: juntar as 4 telas de Temas (Objetos, Alimentos, Espaço, Nomes) antes das animações;
+  - primeiro uso (v0.107.0): as 4 telas de Temas (Objetos, Alimentos, Espaço, Nomes) viraram uma só, em `features/temas/`;
   - apagar teste, asset ou doc: dizer o motivo no commit e ao dono.
 - **Público = criança:** poucos toques, texto grande, nada de fluxo confuso. Erro nunca trava nem frustra (no Modo Microfone: 3 tentativas e o app fala a palavra).
 - **Sem canal externo** (§6): pergunta ao dono vai na conversa e, se ficar em aberto, no §7.
@@ -76,12 +76,12 @@ Mapa: §0 ordem de leitura · §1 regras de ouro · §2 código, armadilhas e l�
 - **Animação sem fim** (o anel que pulsa nos Temas e no mapa): o `pumpAndSettle` não termina. Nos testes, `pump` com duração fixa (v0.16.0, v0.96.0).
 - **O controle da animação nasce no `initState`:**
   - o `late final … = AnimationController(...)` preguiçoso nasce no `dispose` quando o anel não pulsa, e isso quebrou o fim dos testes (v0.96.0);
-  - hoje só o Espaço segue a regra; Nomes, Objetos, Alimentos e o mapa-múndi ainda usam o preguiçoso.
+  - a tela comum de Temas (v0.107.0) segue a regra; só o mapa-múndi ainda usa o preguiçoso.
 - **Animação que começa num toque:** no teste, `pump()` sem duração antes do `pump(duração)`, porque o 1º quadro só marca o início (v0.19.0; `test/mapa_mundi_test.dart`).
 - **Animação que some sozinha** (o "+1"): o `pumpAndSettle` espera o fim, então a conferência vem antes, com `pump(100 ms)` (v0.10.0).
-- **Prévia em PNG num teste:** aqui o `toByteData(format: png)` derruba o `flutter_tester`. Usar `rawRgba` + PNG em Dart + base64 na saída, uma captura por processo (v0.100.6).
+- **Prévia em PNG num teste:** aqui o `toByteData(format: png)` derruba o `flutter_tester`. Usar `rawRgba` + PNG em Dart + base64 na saída, uma captura por processo (v0.100.6; refeito e confirmado em 2026-12-12). No `flutter test`, as linhas saem com o prefixo `Shell: `: tirar antes de decodificar.
 - **Área de toque maior que o anel** abre a fase vizinha. A caixa do anel tem só a altura dele (v0.12.0; `mapa_mundi_screen.dart`).
-- **Foto nova nos Temas ou no mapa:** medir o aspecto de novo (`k…FotoAspect` em `models/`) e reposicionar os anéis, conferindo numa prévia (v0.7.0, v0.11.0).
+- **Foto nova nos Temas ou no mapa:** medir o aspecto de novo (`k…FotoAspect` em `models/`) e reposicionar os anéis (nos Temas, o `layout` do config da categoria), conferindo numa prévia (v0.7.0, v0.11.0).
 - **O app é todo deitado** (`main.dart` trava paisagem): tela nova não volta para retrato ao sair (v0.3.1).
 
 **Lógica central:**
@@ -137,8 +137,8 @@ cd .. && python3 scripts/guarda_docs.py        # docs: tem de imprimir "ok"
 Não se aplica. A ponte com a Muse foi desativada em 2026-12-08, por decisão do dono: ideias e decisões são conversadas direto com o Claude Code. O script e a skill da ponte saíram do repositório (estão no histórico do git). O arquivo antigo da ponte, até a entrada T012, ficou no Drive só como histórico.
 
 ## 7. Estado atual (atualizar a cada versão; item do §5)
-**Atualizado em 2026-12-11 · versão `0.106.19+172`** (pubspec e `kVersao` iguais, conferido em 2026-12-11).
-- **Testes:** 275, em 39 arquivos `*_test.dart`. A contagem é de 2026-12-08; em 2026-12-11 só mudaram docs, e a suíte não rodou por falta de memória livre na VPS.
+**Atualizado em 2026-12-12 · versão `0.107.0+173`** (pubspec e `kVersao` iguais, conferido em 2026-12-12).
+- **Testes:** 289, em 40 arquivos `*_test.dart`, todos verdes em 2026-12-12 junto com `flutter analyze lib/ test/` limpo (o `temas_paisagem_test.dart` trouxe 14).
 - **Publicado:** release `v0.106.19` (Latest, 2026-12-08), APK universal de 94 MiB, com os 4 fundos de tela em JPG 90.
 - **Docs de 2026-12-11 (sem versão nova):** padronização pela Bíblia dos projetos:
   - diário e atualizações antigas em `docs/`;
@@ -146,11 +146,13 @@ Não se aplica. A ponte com a Muse foi desativada em 2026-12-08, por decisão do
   - guarda `scripts/guarda_docs.py`;
   - skill `nova-categoria` e `IMPOSSIVEL.md`;
   - regra de reorganizar o código (§1).
-- **Próximo: animações** (pedido do dono em 2026-12-11), nos Temas de cada categoria e em outros lugares.
+- **v0.107.0 (2026-12-12):** as 4 telas de Temas viraram uma (`features/temas/`), com a faísca no caminho e a festa no último tema. Objetos: o caminho agora liga anel a anel.
+- **Próximo: animações** (pedido do dono em 2026-12-11). O dono escolheu a faísca, a festa e o **cenário vivo** (letra G da página de ideias).
+  - Falta o cenário vivo nas 4 fotos dos Temas. Antes, prévias das outras 3 fotos para ele aprovar; depois, "pode executar".
   - Plano e decisões em aberto: `IDEIAS.md`, seção Animações.
-  - O dono escolhe o jeito. O primeiro passo combinado é juntar as 4 telas de Temas (§1), com "pode executar".
 - **Fundos HD por nível:** já estão Objetos, Alimentos, Espaço e Futebol (3 níveis cada) e os 5 habitats de Animais. Falta Nomes (3 níveis), à espera das imagens do dono. Tabela em `IMAGENS.md`.
 - **Para o dono testar no aparelho:**
+  - a v0.107.0: a faísca ao voltar de um tema terminado, a festa no último tema e o caminho dos Objetos (conferido só em quadros PNG, não no aparelho);
   - a v0.106.19: Home, Contas, Caça-Palavras e Coleções devem parecer iguais, agora em JPG;
   - a calibragem do Modo Microfone com a voz da criança (`IDEIAS.md`).
 
@@ -191,7 +193,8 @@ Não se aplica. A ponte com a Muse foi desativada em 2026-12-08, por decisão do
 - `features/` — `home/`, `estudo/` (palavra ou frase + fundo + caneta), uma pasta por categoria
   (`objetos`, `alimentos`, `nomes`, `espaco`, `futebol`, `contas`, `escrever`, `historinhas`,
   `jogo_da_velha`, `caca_palavras`, `habitat` = mapa de habitats dos Animais, `mapa_mundi`) e as de
-  apoio (`selecao`, `colecao`, `config`).
+  apoio (`selecao`, `colecao`, `config`, `temas` = a tela de Temas comum às 4 categorias, com a
+  faísca e a festa; cada categoria só passa os dados em `xxx_temas_screen.dart`).
 - `main.dart` — trava paisagem e tela cheia (`immersiveSticky`) no app todo; o Estudo garante paisagem ao sair.
 
 **Ambiente:** VPS com 1 vCPU e ~3,8 GB, dividida com o robô do trading. Dá para codar e rodar `analyze` e `test` (`PROTOCOLO_VPS.md`); o APK sai na nuvem (§4). O repositório é público por causa da cota de Actions do plano grátis.

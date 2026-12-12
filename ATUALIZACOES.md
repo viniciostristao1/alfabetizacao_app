@@ -4,6 +4,12 @@ Mudanças visíveis para o usuário. Topo = mais recente.
 
 Passou de 15 entradas: as mais velhas (deixando 10) vão para `docs/atualizacoes/`, num arquivo com a data de corte no nome, com o texto intacto. Até 01/12/2026 (v0.1.0 a v0.106.9): [`docs/atualizacoes/ATUALIZACOES_ate_2026-12-01.md`](docs/atualizacoes/ATUALIZACOES_ate_2026-12-01.md).
 
+## v0.107.0 (2026-12-12)
+- **Faísca nos Temas:** ao voltar de um tema que você acabou de terminar, uma faísca corre pelo caminho até o próximo tema, que acorda com ondas de luz.
+- **Festa no último tema:** ao terminar o último tema da categoria, sai confete do anel, abrem-se ondas de luz e uma faísca percorre o caminho inteiro.
+- Vale para Objetos, Alimentos, Espaço e Nomes. As quatro telas de Temas agora são uma só por dentro; o resto continua igual.
+- **Caminho dos Objetos:** a linha agora liga um anel ao outro. Antes ela começava no meio entre dois anéis.
+
 ## v0.106.19 (2026-12-08)
 - **App mais leve:** os fundos da tela inicial, das Contas, do Caça-Palavras e das Coleções agora são guardados num formato mais compacto (JPG). O aplicativo ficou cerca de 8 MB menor e as imagens continuam as mesmas.
 

@@ -70,11 +70,12 @@ Não comece sem isso (foi o que travou/voltou nas versões do Espaço):
   tema com frase própria — só faça isso se o tema precisar de frase diferente.)
 
 ## 8. Temas (tela) — `app/lib/features/xxx/xxx_temas_screen.dart`
-- Molde `EspacoTemasScreen` (o único que cria o controle do anel no `initState`;
-  Nomes, Objetos e Alimentos ainda usam o `late final` preguiçoso, ver `AGENTS.md` §2.
-  Se as telas de Temas já foram juntadas numa só, use a tela comum): foto `BoxFit.fill` com `LayoutBuilder` + aspect,
-  **4 anéis em zigue-zague** (`x = w/5*(i+1)`, `y` alternando 0.62/0.40) com
-  `_Caminho...Painter` neon entre eles, anel da próxima fase **pulsante**.
+- **Não copiar tela.** A tela é a comum, `TemasPaisagemScreen` (`features/temas/`, desde a v0.107.0):
+  foto `BoxFit.fill` com `LayoutBuilder` + aspect, anéis, caminho neon entre eles, anel da próxima
+  fase **pulsante**, faísca ao concluir um tema e festa ao concluir o último. O arquivo da categoria
+  (molde: `espaco_temas_screen.dart`) é fino e só monta um `TemasConfig`: nome, foto e aspect, fases
+  (`TemaFase`), `layout` (`TemasZigueZague(yPar, yImpar)`: `x = w/(n+1)*(i+1)` e `y` alternando; ou
+  `TemasFaixas`), progresso (`carregar`/`reiniciar`), `estudo`, `colecao`, emoji e texto do reiniciar.
 - **5 botões embaixo** (`FittedBox scaleDown`): `VOLTAR XXX` (pop),
   `REINICIAR AVENTURA` (diálogo + `reiniciar()`), `VOLTAR INÍCIO`
   (`popUntil(isFirst)`), `COLEÇÃO` (emoji da categoria), `INICIAR/CONTINUAR/

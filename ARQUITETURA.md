@@ -8,6 +8,7 @@ HomeScreen (retrato)         → escolhe Categoria
     └─ XxxMenuScreen (paisagem) → Fácil/Médio/Difícil em cima, Temas embaixo
          ├─ EstudoScreen (PAISAGEM) → uma palavra por vez + botões
          └─ XxxTemasScreen (paisagem) → foto + 4 anéis de fase + botões
+              (fina: passa os dados à `TemasPaisagemScreen`, a tela comum em `features/temas/`)
               └─ EstudoScreen (PAISAGEM, fase concluível + baú)
 ```
 (O `NivelScreen` genérico está aposentado — categoria nova tem menu próprio.

@@ -14,8 +14,8 @@ temas em cada categoria quanto em algum outro lugar."
 - acordeão das Configurações.
 
 **Antes da 1ª animação nova:**
-1. **Juntar as 4 telas de Temas** (Objetos, Alimentos, Espaço, Nomes; de 64 a 84% iguais) numa só, com a suíte provando que nada mudou (regra de reorganizar: `AGENTS.md` §1). Sem isso, cada animação dos Temas é feita 4 vezes. Na junção, o controle do anel nasce no `initState` (`AGENTS.md` §2).
-   - Conferir também o caminho do Objetos. Pela conta do código, cada trecho começa meia faixa à direita do seu anel: o anel fica no meio da faixa (`app/lib/features/objetos/temas_screen.dart:147`) e o trecho começa na borda dela (`:366`). Não foi visto na tela (HIPÓTESE, 2026-12-11); olhar numa prévia PNG antes de juntar.
+1. ✅ **FEITO na v0.107.0** (2026-12-12): as 4 telas de Temas (Objetos, Alimentos, Espaço, Nomes; de 64 a 84% iguais) viraram uma só em `features/temas/`, com a suíte provando que nada mudou (regra de reorganizar: `AGENTS.md` §1). Sem isso, cada animação dos Temas é feita 4 vezes. Na junção, o controle do anel nasce no `initState` (`AGENTS.md` §2).
+   - O caminho do Objetos, pela conta do código, começava meia faixa à direita do anel (não foi visto na tela antiga). Na junção passou a ligar anel a anel, como nas outras três.
 2. **Conferência que não depende do dono:**
    - teste que mede a animação em tempos fixos;
    - prévia em quadros PNG (armadilhas do jeito de capturar no `AGENTS.md` §2).
@@ -31,8 +31,8 @@ temas em cada categoria quanto em algum outro lugar."
 - **Festa no último tema** (F): ao terminar o último tema da categoria, sai confete do anel, abrem-se ondas de luz e os anéis pulam em fila. Toca uma vez; o confete já existe no app.
 - **Cenário vivo** (G): coisas pequenas se mexendo o tempo todo na foto. Na prévia do Alimentos: passarinhos, folhas caindo da árvore e um brilho passando na placa. Cada foto pede os seus elementos, com prévia aprovada pelo dono antes de fazer.
 - **Ordem proposta**, cada versão só com o "pode executar" do dono:
-  1. junção das telas de Temas + faísca + festa, nas 4 categorias;
-  2. cenário vivo nas 4 fotos.
+  1. ✅ junção das telas de Temas + faísca + festa, nas 4 categorias (v0.107.0);
+  2. cenário vivo nas 4 fotos (falta; prévias das outras 3 fotos antes).
 - O Futebol tem tela própria e fica como está.
 
 **Não propor:** redesenhar a arte em código (`IMPOSSIVEL.md`).

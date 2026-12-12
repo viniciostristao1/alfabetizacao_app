@@ -17,7 +17,7 @@ Esta skill garante a ordem e lembra as armadilhas. Se divergir desses arquivos, 
 
 ## 1. Fazer, na ordem do processo
 - Seguir as seções do processo do início ao fim, sem reinventar.
-- **Molde da tela de Temas:** `EspacoTemasScreen`, porque só nela o controle do anel nasce no `initState` (AGENTS §2). Se as telas de Temas já tiverem sido juntadas numa só (AGENTS §1), usar a tela comum e só passar os dados da categoria.
+- **Tela de Temas:** não copiar. Usar a tela comum `TemasPaisagemScreen` (`features/temas/`) e só passar os dados da categoria num `TemasConfig`, como em `espaco_temas_screen.dart` (NOVA_CATEGORIA §8).
 - **Imagens do dono:** skill `adicionar-imagem` (JPG 90, original em `docs/imagens_originais/`, pubspec).
 
 ## 2. Conferir
