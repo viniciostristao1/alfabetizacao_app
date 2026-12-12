@@ -21,10 +21,19 @@ temas em cada categoria quanto em algum outro lugar."
    - prévia em quadros PNG (armadilhas do jeito de capturar no `AGENTS.md` §2).
 3. **Peso:** as 4 fotos dos Temas são PNG de 2,6 a 2,9 MB, sem transparência. Passar para JPG 90, como os fundos de tela na v0.106.19.
 
-**Jeito (o dono escolhe; houve uma página de ideias em 2026-12-11):**
+**Jeitos (houve uma página de ideias, com prévias, em 2026-12-11):**
 1. **Animar em código a arte que o dono gera no ChatGPT:** mexer, pular, brilhar, faíscas, camadas. Não pede pacote nem pesa no APK, e dá para testar na VPS. Sugestão para começar.
 2. **Animação pronta em arquivo** (Lottie ou Rive): para personagem que se mexe de verdade. Pede pacote novo e arquivos de outra ferramenta, com licença a conferir.
 3. **Vídeo curto gerado por IA, em loop:** pesa no APK e não se controla por código.
+
+**Escolha do dono (2026-12-11): 3 das 10 prévias ("só esses 3"), todas no jeito 1:**
+- **Faísca no caminho** (letra B da página): ao voltar de um tema terminado, uma faísca corre do anel feito até o próximo, acendendo o caminho, e o próximo anel acorda com duas ondas. Toca uma vez.
+- **Holofote** (D): a foto escurece um pouco e um foco respira sobre o próximo tema, o tempo todo.
+- **Sílabas entrando** (I), na tela de estudo: a palavra chega sílaba por sílaba, cada uma com uma cor que vira branco.
+- **Ordem proposta**, cada versão só com o "pode executar" do dono:
+  1. junção das telas de Temas + faísca + holofote, nas 4 categorias;
+  2. sílabas.
+- O Futebol tem tela própria e fica como está.
 
 **Não propor:** redesenhar a arte em código (`IMPOSSIVEL.md`).
 
