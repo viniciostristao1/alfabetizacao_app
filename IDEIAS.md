@@ -26,13 +26,13 @@ temas em cada categoria quanto em algum outro lugar."
 2. **Animação pronta em arquivo** (Lottie ou Rive): para personagem que se mexe de verdade. Pede pacote novo e arquivos de outra ferramenta, com licença a conferir.
 3. **Vídeo curto gerado por IA, em loop:** pesa no APK e não se controla por código.
 
-**Escolha do dono (2026-12-11): 3 das 10 prévias ("só esses 3"), todas no jeito 1:**
+**Escolha do dono (2026-12-11): 3 das 10 prévias, todas no jeito 1** (corrigido no mesmo dia: o primeiro registro tinha holofote e sílabas, por leitura errada do agente):
 - **Faísca no caminho** (letra B da página): ao voltar de um tema terminado, uma faísca corre do anel feito até o próximo, acendendo o caminho, e o próximo anel acorda com duas ondas. Toca uma vez.
-- **Holofote** (D): a foto escurece um pouco e um foco respira sobre o próximo tema, o tempo todo.
-- **Sílabas entrando** (I), na tela de estudo: a palavra chega sílaba por sílaba, cada uma com uma cor que vira branco.
+- **Festa no último tema** (F): ao terminar o último tema da categoria, sai confete do anel, abrem-se ondas de luz e os anéis pulam em fila. Toca uma vez; o confete já existe no app.
+- **Cenário vivo** (G): coisas pequenas se mexendo o tempo todo na foto. Na prévia do Alimentos: passarinhos, folhas caindo da árvore e um brilho passando na placa. Cada foto pede os seus elementos, com prévia aprovada pelo dono antes de fazer.
 - **Ordem proposta**, cada versão só com o "pode executar" do dono:
-  1. junção das telas de Temas + faísca + holofote, nas 4 categorias;
-  2. sílabas.
+  1. junção das telas de Temas + faísca + festa, nas 4 categorias;
+  2. cenário vivo nas 4 fotos.
 - O Futebol tem tela própria e fica como está.
 
 **Não propor:** redesenhar a arte em código (`IMPOSSIVEL.md`).
