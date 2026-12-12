@@ -139,7 +139,7 @@ Não se aplica. A ponte com a Muse foi desativada em 2026-12-08, por decisão do
 ## 7. Estado atual (atualizar a cada versão; item do §5)
 **Atualizado em 2026-12-12 · versão `0.107.0+173`** (pubspec e `kVersao` iguais, conferido em 2026-12-12).
 - **Testes:** 289, em 40 arquivos `*_test.dart`, todos verdes em 2026-12-12 junto com `flutter analyze lib/ test/` limpo (o `temas_paisagem_test.dart` trouxe 14).
-- **Publicado:** release `v0.106.19` (Latest, 2026-12-08), APK universal de 94 MiB, com os 4 fundos de tela em JPG 90.
+- **Publicado:** release `v0.107.0` (Latest, 2026-12-12), APK universal de 94,3 MiB (arm64-v8a, armeabi-v7a e x86_64), CI verde e APK baixado e aberto como zip. A anterior, `v0.106.19`, tinha os 4 fundos de tela em JPG 90.
 - **Docs de 2026-12-11 (sem versão nova):** padronização pela Bíblia dos projetos:
   - diário e atualizações antigas em `docs/`;
   - armadilhas e lógica central no §2;
