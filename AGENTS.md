@@ -137,9 +137,9 @@ cd .. && python3 scripts/guarda_docs.py        # docs: tem de imprimir "ok"
 Não se aplica. A ponte com a Muse foi desativada em 2026-12-08, por decisão do dono: ideias e decisões são conversadas direto com o Claude Code. O script e a skill da ponte saíram do repositório (estão no histórico do git). O arquivo antigo da ponte, até a entrada T012, ficou no Drive só como histórico.
 
 ## 7. Estado atual (atualizar a cada versão; item do §5)
-**Atualizado em 2027-01-01 · versão `0.108.0+174`** (pubspec e `kVersao` iguais), **ainda não publicada**: espera o "pode executar" do dono.
+**Atualizado em 2027-01-01 · versão `0.108.0+174`** (pubspec e `kVersao` iguais).
 - **Testes:** 313, em 43 arquivos `*_test.dart`, todos verdes em 2027-01-01 junto com `flutter analyze lib/ test/` limpo (o `temas_paisagem_test.dart` trouxe 14).
-- **Publicado:** release `v0.107.0` (Latest, 2026-12-12), APK universal de 94,3 MiB (arm64-v8a, armeabi-v7a e x86_64), CI verde e APK baixado e aberto como zip. A anterior, `v0.106.19`, tinha os 4 fundos de tela em JPG 90.
+- **Publicado:** release `v0.108.0` (Latest, 2027-01-01), APK universal de 95,5 MiB (arm64-v8a, armeabi-v7a e x86_64), CI verde e APK baixado e aberto como zip. A anterior é a `v0.107.0`.
 - **Docs de 2026-12-11 (sem versão nova):** padronização pela Bíblia dos projetos:
   - diário e atualizações antigas em `docs/`;
   - armadilhas e lógica central no §2;
