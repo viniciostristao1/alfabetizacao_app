@@ -372,13 +372,12 @@ void main() {
           [const Pos(0, 0), const Pos(0, 1), const Pos(0, 2), const Pos(0, 3)]);
       // Vertical.
       expect(normalizarArrasto(const Pos(1, 1), 2.7, 0.2, dirs),
-          [const Pos(1, 1), const Pos(2, 1), const Pos(3, 1)]);
-      // Diagonal (2.1, 2.4): projeção 3.18 -> 3 passos, 4 células.
+          [const Pos(1, 1), const Pos(2, 1), const Pos(3, 1), const Pos(4, 1)]);
+      // Diagonal: o dedo em (2.1, 2.4) está na 3ª letra, então são 3 células.
       expect(normalizarArrasto(const Pos(0, 0), 2.1, 2.4, dirs), [
         const Pos(0, 0),
         const Pos(1, 1),
         const Pos(2, 2),
-        const Pos(3, 3)
       ]);
       // Parado: só a âncora.
       expect(normalizarArrasto(const Pos(2, 2), 0.0, 0.0, dirs),
@@ -387,7 +386,7 @@ void main() {
       expect(
           normalizarArrasto(
               const Pos(0, 0), 1.2, 2.9, Direcao.paraFrente2),
-          [const Pos(0, 0), const Pos(0, 1), const Pos(0, 2)]);
+          [const Pos(0, 0), const Pos(0, 1), const Pos(0, 2), const Pos(0, 3)]);
     });
 
     test('conferirSelecao: direta e inversa acertam; resto erra', () {

@@ -274,49 +274,73 @@ GradeCaca gerarGrade(
   return GradeCaca(tamanho: tamanho, celulas: celulas, escondidas: escondidas);
 }
 
-/// Trava o arrasto em linha reta (como células de planilha): projeta o vetor
-/// do dedo em cada direção permitida (vetor unitário) e escolhe o maior
-/// avanço em células; em empate, o menor desvio perpendicular. Dedo parado
-/// ou fora de direção válida devolve só a âncora.
+/// Direções que o DEDO pode seguir: as da grade e as contrárias (a criança
+/// também arrasta da última letra para a primeira).
+Set<Direcao> direcoesDoDedo(Set<Direcao> daGrade) => {
+      ...daGrade,
+      for (final d in daGrade) Direcao(-d.dr, -d.dc),
+    };
+
+/// Trava o arrasto em linha reta: escolhe a direção permitida mais parecida com
+/// a do dedo e vai até a letra MAIS PERTO dele (arredonda, não espera o dedo
+/// passar do meio da letra). [dr]/[dc] = distância do centro da âncora, em
+/// células. Com [tamanho], nunca sai da grade. Dedo parado devolve só a âncora.
+///
+/// Até a v0.107.0 a conta media a diagonal pela distância real (√2 por letra):
+/// com o dedo na 4ª letra, marcava 5 (`caca_arrasto_test`).
 List<Pos> normalizarArrasto(
-    Pos ancora, double dr, double dc, Set<Direcao> permitidas) {
+    Pos ancora, double dr, double dc, Set<Direcao> permitidas,
+    {int? tamanho}) {
   Direcao? melhor;
-  var melhorPassos = 0;
-  var melhorDesvio = double.infinity;
+  var melhorCosseno = 0.0;
   for (final d in permitidas) {
-    final comp = sqrt(d.dr * d.dr + d.dc * d.dc);
-    final ux = d.dr / comp;
-    final uy = d.dc / comp;
-    final proj = dr * ux + dc * uy;
-    final passos = (proj + 1e-9).floor();
-    if (passos <= 0) continue;
-    final dx = dr - proj * ux;
-    final dy = dc - proj * uy;
-    final desvio = sqrt(dx * dx + dy * dy);
-    if (passos > melhorPassos ||
-        (passos == melhorPassos && desvio < melhorDesvio - 1e-9)) {
+    final cosseno =
+        (dr * d.dr + dc * d.dc) / sqrt(d.dr * d.dr + d.dc * d.dc);
+    if (cosseno > melhorCosseno + 1e-9) {
       melhor = d;
-      melhorPassos = passos;
-      melhorDesvio = desvio;
+      melhorCosseno = cosseno;
     }
   }
-  if (melhor == null || melhorPassos <= 0) return [ancora];
+  if (melhor == null) return [ancora];
+  final d = melhor;
+  // Passos até a letra da reta mais perto do dedo (projeção em LETRAS).
+  var passos =
+      ((dr * d.dr + dc * d.dc) / (d.dr * d.dr + d.dc * d.dc)).round();
+  if (tamanho != null) {
+    bool dentro(int k) {
+      final r = ancora.r + d.dr * k, c = ancora.c + d.dc * k;
+      return r >= 0 && r < tamanho && c >= 0 && c < tamanho;
+    }
+
+    while (passos > 0 && !dentro(passos)) {
+      passos--;
+    }
+  }
   return [
-    for (var k = 0; k <= melhorPassos; k++)
-      Pos(ancora.r + melhor.dr * k, ancora.c + melhor.dc * k),
+    for (var k = 0; k <= passos; k++)
+      Pos(ancora.r + d.dr * k, ancora.c + d.dc * k),
   ];
 }
 
-/// Confere o trecho arrastado: acerta se cobre EXATAMENTE uma escondida
-/// (mesmo conjunto de células; ordem direta ou inversa vale — o inverso é
-/// aceito em todos os níveis para não frustrar). Qualquer outro trecho
-/// devolve nulo (o preview some, sem punir).
+/// Confere o trecho arrastado: acerta se cobre uma escondida (ordem direta ou
+/// inversa). Se nenhuma bate exatamente, aceita **uma letra a mais** numa das
+/// pontas: é o dedo que escorrega ao soltar. Letra a menos não vale (a criança
+/// tem de ler a palavra inteira). Qualquer outro trecho devolve nulo.
 PalavraEscondida? conferirSelecao(
     List<Pos> trecho, List<PalavraEscondida> escondidas) {
-  final alvo = trecho.toSet();
-  for (final e in escondidas) {
-    if (e.celulas.length != alvo.length) continue;
-    if (e.celulas.toSet().containsAll(alvo)) return e;
+  PalavraEscondida? exata(List<Pos> t) {
+    final alvo = t.toSet();
+    for (final e in escondidas) {
+      if (e.celulas.length == alvo.length && alvo.containsAll(e.celulas)) {
+        return e;
+      }
+    }
+    return null;
   }
-  return null;
+
+  return exata(trecho) ??
+      (trecho.length < 3
+          ? null
+          : exata(trecho.sublist(0, trecho.length - 1)) ??
+              exata(trecho.sublist(1)));
 }

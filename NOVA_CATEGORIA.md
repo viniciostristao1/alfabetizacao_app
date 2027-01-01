@@ -44,13 +44,12 @@ Não comece sem isso (foi o que travou/voltou nas versões do Espaço):
   não embarca). Mover a original da raiz para `docs/imagens_originais/` (raiz e `docs/` não embarcam) e gerar o fundo HD de cada nível conforme [`IMAGENS.md`](IMAGENS.md) / skill `adicionar-imagem`.
 
 ## 5. Menu da categoria — `app/lib/features/xxx/xxx_menu_screen.dart`
-- Molde `AlimentosMenuScreen`: `Column` com `Row` de 3 em cima (`flex 5`) +
-  cena larga embaixo (`flex 4`), `BoxFit.cover`, legenda com gradiente —
-  funciona com o celular na horizontal.
-- Botões: Fácil/Médio/Difícil → `EstudoScreen(palavrasDe(...), fundoImagem:
-  <asset da cena tocada>)`; **Temas (largo) → `XxxTemasScreen`**; transparente
-  **SELECIONAR XXX** → Selecionar (com `fundoImagem` da cena larga). Sem
-  `fundoImagem`, o modo imagem cai no preto (ver passo 10).
+- Molde `AlimentosMenuScreen`: só os dados. A tela é a `MenuCategoriaScreen`
+  (`features/menu_categoria/`), comum a todas desde a v0.108.0: 3 cenas em cima,
+  Temas largo embaixo, bichos nos botões e **SELECIONAR XXX**.
+- Passar: `categoria`, `fundoDoNivel` (cena HD de cada nível), `temas` →
+  `XxxTemasScreen`, `selecao`, `rotuloSelecionar` e `tituloEscolhidos`. As cenas
+  dos botões saem do nome do enum: `assets/xxx/xxx_facil.png` etc.
 - Rota na `HomeScreen`: `Categoria.xxx => const XxxMenuScreen()`.
   (O `NivelScreen` genérico está **aposentado** — categoria nova tem menu próprio.)
 

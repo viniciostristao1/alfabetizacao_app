@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../services/banco_historinhas.dart';
 import '../../theme/app_colors.dart';
+import '../../widgets/botao_vivo.dart';
 import 'livro_leitura_screen.dart';
 
 class HistorinhasMenuScreen extends StatelessWidget {
@@ -25,7 +26,9 @@ class HistorinhasMenuScreen extends StatelessWidget {
         itemCount: bancoHistorinhas.length,
         itemBuilder: (context, i) {
           final livro = bancoHistorinhas[i];
-          return Material(
+          return BotaoVivo(
+            ordem: i,
+            child: Material(
             color: AppColors.surface,
             borderRadius: BorderRadius.circular(20),
             child: InkWell(
@@ -68,6 +71,7 @@ class HistorinhasMenuScreen extends StatelessWidget {
                   ],
                 ),
               ),
+            ),
             ),
           );
         },

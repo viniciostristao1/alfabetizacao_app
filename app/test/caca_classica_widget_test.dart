@@ -144,11 +144,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('(0/5)'), findsOneWidget);
 
-    // Célula ~37px (lado ~296/8): área de toque de criança, letra ~19px
-    // sempre por cima da cor (filha do quadrado, nunca coberta).
+    // Célula ~41px (era ~37): o tabuleiro usa a altura toda da tela. A letra
+    // fica sempre por cima da cor da faixa.
     final grade = tester.getRect(find.byKey(const Key('caca-grade')));
     final cel = grade.width / 8;
-    expect(cel, inInclusiveRange(33.0, 41.0));
+    expect(cel, inInclusiveRange(40.0, 44.0));
 
     // Arrastar a 1a palavra marca e conta mesmo em 37px.
     final esperada = gerarGrade(
@@ -261,5 +261,88 @@ void main() {
     await tester.tap(find.text('Caça-Palavras'));
     await tester.pumpAndSettle();
     expect(find.text('JOGAR'), findsOneWidget);
+  });
+
+  /// Espera a mãozinha do primeiro jogo e devolve a grade esperada.
+  Future<GradeCaca> abrir(WidgetTester tester, {int seed = 4}) async {
+    await _pumpClassica(tester, seed: seed);
+    return _esperada(seed);
+  }
+
+  Offset centro(WidgetTester tester, Pos p) => _centro(
+      tester, tester.getRect(find.byKey(const Key('caca-grade'))), 6, p.r, p.c);
+
+  testWidgets('tocar na primeira letra e depois na última também acha',
+      (tester) async {
+    final alvo = (await abrir(tester)).escondidas.first;
+    await tester.tapAt(centro(tester, alvo.celulas.first));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.textContaining('(0/3)'), findsNothing); // mostra a letra
+    expect(find.byKey(const Key('caca-formando')), findsOneWidget);
+    await tester.tapAt(centro(tester, alvo.celulas.last));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('(1/3)'), findsOneWidget);
+  });
+
+  testWidgets('um toque solto não atrapalha o arrasto seguinte',
+      (tester) async {
+    final g = await abrir(tester);
+    for (final e in g.escondidas) {
+      // Toca numa letra da mesma linha da palavra e logo arrasta a palavra.
+      final p = e.celulas.first;
+      final solta = Pos(p.r, p.c == 0 ? 5 : 0);
+      await tester.tapAt(centro(tester, solta));
+      await tester.pump(const Duration(milliseconds: 100));
+      await _arrastar(tester, e.celulas, 6);
+    }
+    expect(find.text('Você achou todas!'), findsOneWidget);
+  });
+
+  testWidgets('de trás para frente, com a palavra aparecendo ao lado',
+      (tester) async {
+    final alvo = (await abrir(tester)).escondidas.first;
+    final cels = alvo.celulas.reversed.toList();
+    final g = await tester.startGesture(centro(tester, cels.first));
+    await g.moveTo(centro(tester, cels.last));
+    await tester.pump();
+    final letras = alvo.grade.split('').reversed.join();
+    expect(
+        find.descendant(
+            of: find.byKey(const Key('caca-formando')),
+            matching: find.text(letras)),
+        findsOneWidget);
+    // Um segundo dedo (a mão apoiada) não mexe na faixa.
+    final outro = await tester.startGesture(centro(tester, const Pos(5, 5)));
+    await outro.up();
+    await tester.pump();
+    expect(find.text(letras), findsOneWidget);
+    await g.up();
+    await tester.pumpAndSettle();
+    expect(find.textContaining('(1/3)'), findsOneWidget);
+  });
+
+  testWidgets('a mãozinha ensina só no primeiro jogo; a lâmpada dá a dica',
+      (tester) async {
+    await abrir(tester);
+    expect(find.byKey(const Key('caca-dica')), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool('caca_tutorial_v1'), isTrue);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(MaterialApp(
+      home: CacaClassicaScreen(
+          titulo: 'x',
+          tema: Categoria.futebol,
+          nivel: Nivel.facil,
+          candidatas: _pool(),
+          seed: 4),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('caca-dica')), findsNothing);
+    await tester.tap(find.byTooltip('Dica'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('caca-dica')), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('(0/3)'), findsOneWidget); // a dica não joga
   });
 }

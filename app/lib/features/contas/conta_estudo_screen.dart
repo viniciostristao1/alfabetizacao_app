@@ -7,6 +7,7 @@ import '../../theme/app_colors.dart';
 import '../estudo/desenho.dart';
 import '../estudo/feedback_pontos.dart';
 import 'bolinhas_conta.dart';
+import 'cena_conta.dart';
 
 /// Tela de estudo das CONTAS (PAISAGEM): mostra uma conta grande (ex.: "12 + 7 ="),
 /// a criança digita o resultado num teclado numérico e o app diz se acertou. Cada
@@ -38,7 +39,9 @@ class _ContaEstudoScreenState extends State<ContaEstudoScreen> {
   int _feedbackSeq = 0; // key nova a cada feedback (reinicia a animação)
 
   // ── cor de fundo + escrever/rabiscar (igual à tela de palavras) ──
-  FundoTela _fundo = FundoTela.preto;
+  // Começa na imagem: cada operação tem a sua cena (`cena_conta.dart`). Sem cena
+  // (divisão), a tela fica no preto.
+  FundoTela _fundo = FundoTela.imagem;
   CorCaneta _caneta = CorCaneta.azul;
   final List<Traco> _tracos = [];
 
@@ -77,6 +80,19 @@ class _ContaEstudoScreenState extends State<ContaEstudoScreen> {
   void initState() {
     super.initState();
     _carregarPontuacao();
+  }
+
+  bool _cenasProntas = false;
+
+  /// Deixa as cenas carregadas: nas Mistas, a troca não pisca.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_cenasProntas) return;
+    _cenasProntas = true;
+    for (final cena in {for (final c in widget.contas) ?cenaDaConta(c)}) {
+      precacheImage(AssetImage(cena), context, onError: (_, _) {});
+    }
   }
 
   Future<void> _carregarPontuacao() async {
@@ -189,9 +205,48 @@ class _ContaEstudoScreenState extends State<ContaEstudoScreen> {
       false => AppColors.danger,
       _ => ui,
     };
+    final cena = _fundo == FundoTela.imagem ? cenaDaConta(_conta) : null;
     return Scaffold(
       backgroundColor: _fundo.cor,
-      body: SafeArea(
+      body: Stack(
+        children: [
+          if (cena != null) ...[
+            Positioned.fill(
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 350),
+                child: SizedBox.expand(
+                  key: ValueKey(cena),
+                  child: Image.asset(
+                    cena,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.bottomCenter,
+                    errorBuilder: (_, _, _) =>
+                        const ColoredBox(color: Colors.black),
+                  ),
+                ),
+              ),
+            ),
+            // Só o topo escurece, para o título e as moedas lerem bem.
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 76,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.black.withValues(alpha: 0.65),
+                      Colors.transparent,
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+          SafeArea(
         child: Column(
           children: [
             _TopoContas(
@@ -201,6 +256,7 @@ class _ContaEstudoScreenState extends State<ContaEstudoScreen> {
               nivel: ProgressoRepository.nivelDe(_xp),
               ui: ui,
               fundo: _fundo,
+              temCena: cenaDaConta(_conta) != null,
               onFundo: (f) => setState(() => _fundo = f),
               onVoltar: () => Navigator.of(context).pop(),
               onInicio: () =>
@@ -210,7 +266,7 @@ class _ContaEstudoScreenState extends State<ContaEstudoScreen> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _colunaCaneta(ui),
+                  _colunaCaneta(ui, cena != null),
                   // conta + navegação, com camada de desenho por cima (caderno)
                   Expanded(
                     child: Column(
@@ -226,8 +282,20 @@ class _ContaEstudoScreenState extends State<ContaEstudoScreen> {
                                   child: Center(
                                     child: FittedBox(
                                       fit: BoxFit.scaleDown,
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(16),
+                                      child: Container(
+                                        margin: const EdgeInsets.all(12),
+                                        padding: const EdgeInsets.fromLTRB(
+                                            24, 2, 8, 2),
+                                        // Placa escura atrás da conta: lê bem em
+                                        // qualquer parte da cena.
+                                        decoration: cena == null
+                                            ? null
+                                            : BoxDecoration(
+                                                color: Colors.black
+                                                    .withValues(alpha: 0.5),
+                                                borderRadius:
+                                                    BorderRadius.circular(28),
+                                              ),
                                         child: Row(
                                           crossAxisAlignment:
                                               CrossAxisAlignment.baseline,
@@ -293,7 +361,14 @@ class _ContaEstudoScreenState extends State<ContaEstudoScreen> {
                         if (_mostrarBolinhas && _bolinhasCabemInline)
                           Padding(
                             padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-                            child: SizedBox(
+                            child: Container(
+                              decoration: cena == null
+                                  ? null
+                                  : BoxDecoration(
+                                      color:
+                                          Colors.black.withValues(alpha: 0.5),
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
                               height: 110,
                               child: Center(
                                 child: FittedBox(
@@ -365,16 +440,25 @@ class _ContaEstudoScreenState extends State<ContaEstudoScreen> {
             ),
           ],
         ),
+          ),
+        ],
       ),
     );
   }
 
   /// Coluna de canetas à esquerda (cores + vassoura + desfazer).
-  Widget _colunaCaneta(Color ui) {
+  Widget _colunaCaneta(Color ui, bool comCena) {
     return Transform.translate(
       offset: const Offset(-6, 0),
-      child: Padding(
-        padding: const EdgeInsets.only(left: 0, top: 2),
+      child: Container(
+        padding: EdgeInsets.fromLTRB(comCena ? 10 : 0, 2, comCena ? 4 : 0, 4),
+        decoration: comCena
+            ? BoxDecoration(
+                color: Colors.black.withValues(alpha: 0.45),
+                borderRadius:
+                    const BorderRadius.horizontal(right: Radius.circular(18)),
+              )
+            : null,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -466,6 +550,7 @@ class _TopoContas extends StatelessWidget {
     required this.nivel,
     required this.ui,
     required this.fundo,
+    required this.temCena,
     required this.onFundo,
     required this.onVoltar,
     required this.onInicio,
@@ -477,6 +562,7 @@ class _TopoContas extends StatelessWidget {
   final int nivel;
   final Color ui;
   final FundoTela fundo;
+  final bool temCena;
   final ValueChanged<FundoTela> onFundo;
   final VoidCallback onVoltar;
   final VoidCallback onInicio;
@@ -509,18 +595,28 @@ class _TopoContas extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                // Só as 4 cores: o modo imagem é da tela de palavras/frases.
-                for (final f in FundoTela.values
-                    .where((f) => f != FundoTela.imagem))
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: BolinhaCor(
-                      cor: f.cor,
+                // As 4 cores e, se a operação tem cena, a bolinha da imagem.
+                for (final f in FundoTela.values)
+                  if (f != FundoTela.imagem)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: BolinhaCor(
+                        cor: f.cor,
+                        selecionada: f == fundo ||
+                            (!temCena &&
+                                fundo == FundoTela.imagem &&
+                                f == FundoTela.preto),
+                        contraste: ui,
+                        onTap: () => onFundo(f),
+                      ),
+                    )
+                  else if (temCena)
+                    BolinhaDegrade(
+                      key: const Key('conta-fundo-imagem'),
                       selecionada: f == fundo,
                       contraste: ui,
                       onTap: () => onFundo(f),
                     ),
-                  ),
               ],
             ),
           ),

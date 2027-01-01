@@ -60,10 +60,11 @@ Não comece sem isso:
 
 ## 3. Card e cor na grade — `app/lib/features/contas/contas_menu_screen.dart`
 
-- Cada item é `(rótulo, sub, cor, ação)`: `('× 2 à 7', 'fácil', _multi, ...)` e
-  `('× 8 a 15', 'Médio', _medio, ...)` → `_estudo(context, '🧮  2 à 7 • fácil',
+- Cada item é `(bicho, rótulo, sub, cor, ação)`: `('🐰', '× 2 à 7', 'fácil', _multi, ...)` e
+  `('🦊', '× 8 a 15', 'Médio', _medio, ...)` → `_estudo(context, '🧮  2 à 7 • fácil',
   gerarMultiplicacaoFacil())` (mesmo padrão dos demais; títulos do estudo
   usam os nomes exatos do pedido).
+- Cena de fundo do estudo (v0.108.0): `cena_conta.dart`, pela operação de cada conta.
 - Posições: operações agrupadas — **7ª fácil, 8ª médio, 9ª ÷ até 20, 10ª
   ÷ até 100**, antes de Até 20 (a grade de 4 colunas vai a 12 cards e rola;
   ver §7 telas).
@@ -72,8 +73,8 @@ Não comece sem isso:
   (marrom), divisão difícil `_divD = Color(0xFF3F51B5)` (índigo) — distintas
   das 8 em uso (`#4CAF50`, `#F44336`, `#2196F3`, `#9C27B0`, `#FF9800`,
   teal, rosa + teal do enum `Categoria.contas`). Títulos do estudo usam os
-  nomes exatos (`🧮  ÷ até 20 • fácil`, `🧮  ÷ até 100 • difícil`); branch
-  `÷ ` novo no `_TituloComSimbolo` (igual ao `× `).
+  nomes exatos (`🧮  ÷ até 20 • fácil`, `🧮  ÷ até 100 • difícil`); sinal
+  novo entra na expressão do `_TituloComSimbolo`.
 - ⚠️ **Exceção documentada à regra de cores** (`AGENTS.md` §2: "cores só via
   `AppColors`"): os cards de Contas usam `const`s locais neste arquivo (e o
   enum `Categoria` usa `Color(0x...)` próprio, ex. `contas #2DD4BF`,

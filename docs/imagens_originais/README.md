@@ -37,6 +37,9 @@ Não são usadas diretamente pelo app — são a **fonte** para gerar os assets 
 | `fundos_hd_niveis/animais_aves_fazenda_original.png` (enviada no chat, sem hash de upload) (1672×941) | `assets/habitats/habitat_aves_hd.jpg` (1672×941, JPG 90) | **Animais › Aves e Fazenda** fundo do Estudo (HD, vale p/ as duas); a célula do mapa segue com `habitat_aves.jpg` |
 | `fundos_hd_niveis/futebol_medio_original.png` (upload `file_000000008b04820e8c…`) (1672×941) | `assets/futebol/futebol_medio_hd.jpg` (1672×941, JPG 90) | **Futebol › Médio** fundo do Estudo (HD) |
 | `fundos_hd_niveis/futebol_dificil_original.png` (upload `file_000000001998820ebb…`) (1672×941) | `assets/futebol/futebol_dificil_hd.jpg` (1672×941, JPG 90) | **Futebol › Difícil** fundo do Estudo (HD) |
+| `fundos_hd_niveis/contas_soma_original.png` (enviada no chat, sem hash de upload) (1672×941) | `assets/contas/contas_soma_hd.jpg` (1672×941, JPG 90) | **Contas › Soma** fundo do Estudo: fundo do mar |
+| `fundos_hd_niveis/contas_subtracao_original.png` (enviada no chat, sem hash de upload) (1870×841) | `assets/contas/contas_subtracao_hd.jpg` (1672×752, JPG 90) | **Contas › Subtração** fundo do Estudo: deserto |
+| `fundos_hd_niveis/contas_multiplicacao_original.png` (enviada no chat, sem hash de upload) (1672×941) | `assets/contas/contas_multiplicacao_hd.jpg` (1672×941, JPG 90) | **Contas › Multiplicação** fundo do Estudo: floresta com cachoeira |
 
 > **Fundos HD dos níveis** (Objetos/Alimentos/Espaço/Futebol) ficam em `fundos_hd_niveis/<categoria>_<nivel>_original.png`; o derivado (JPG 90, 1672 px) é `app/assets/<categoria>/<categoria>_<nivel>_hd.jpg`. Os originais mais antigos mantêm o nome em hash do upload (citados em comentários do código).
 >

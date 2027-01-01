@@ -30,6 +30,14 @@ abstract final class AppColors {
     Color(0xFF1ABC9C), // turquesa
   ];
 
+  /// Caça-palavras: tabuleiro claro com letra escura (a cor da palavra fica por
+  /// baixo da letra, que continua legível).
+  static const tabuleiro = Color(0xFFFFF4DC);
+  static const tabuleiroCasa = Color(0xFFFFFDF6);
+  static const tabuleiroLetra = Color(0xFF1D2A44);
+  static const tabuleiroBorda = Color(0xFFE2B25C);
+  static const tabuleiroDedo = Color(0xFFFF4FA3); // faixa do dedo (fora dos confetes)
+
   /// Baú do tesouro (fim de fase do mapa-múndi).
   static const bauMadeira = Color(0xFF9C6B3C); // madeira clara
   static const bauMadeiraEscura = Color(0xFF6B4523); // madeira sombreada

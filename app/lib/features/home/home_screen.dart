@@ -21,6 +21,7 @@ import '../jogo_da_velha/jogo_da_velha_screen.dart';
 import '../nomes/nomes_menu_screen.dart';
 import '../objetos/objetos_menu_screen.dart';
 import '../../widgets/ajuste_pontuacao.dart';
+import '../../widgets/botao_vivo.dart';
 
 /// Tela principal (PAISAGEM): as modalidades de palavras.
 /// O emoji/cor de cada card é só apoio visual — a criança que ainda não lê
@@ -238,13 +239,16 @@ class _HomeScreenState extends State<HomeScreen> {
                           shrinkWrap: true,
                           children: [
                             for (final cat in Categoria.values)
-                              _CategoriaCard(
+                              BotaoVivo(
+                                ordem: cat.index,
+                                child: _CategoriaCard(
                                 categoria: cat,
                                 icone: (fileira * 0.32)
                                     .clamp(20.0, 32.0),
                                 fonte: (fileira * 0.135)
                                     .clamp(10.0, 13.0),
                                 onTap: () => _abrirCategoria(cat),
+                              ),
                               ),
                           ],
                         );

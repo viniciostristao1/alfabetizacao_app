@@ -19,15 +19,17 @@ Descoberto em 2026-12-01. Resumo curto; detalhes de categoria nova em `NOVA_CATE
 | Onde | Arquivo/origem | Escolha |
 |---|---|---|
 | Estudo (palavras/frases) | `fundoImagem` passado pelo menu da categoria | botão de fundo: preto/branco/bege escuro/bege claro/**Imagem**; Imagem = `BoxFit.cover` + véu preto 0.12; sem `fundoImagem` cai no preto |
-| Card do menu da categoria | `<cat>_facil/medio/dificil/temas.png` | `_CenaBotao` (`BoxFit.cover`) |
-| Futebol Fácil/Médio/Difícil (estudo) | `futebol_facil_hd.jpg`, `futebol_medio_hd.jpg`, `futebol_dificil_hd.jpg` | `futebol_menu_screen.dart` `_abrirNivel` |
-| Espaço Fácil/Médio/Difícil (estudo) | `espaco_facil_hd.jpg`, `espaco_medio_hd.jpg`, `espaco_dificil_hd.jpg` | `espaco_menu_screen.dart` `_abrirNivel` |
-| Alimentos Fácil/Médio/Difícil (estudo) | `alimentos_facil_hd.jpg`, `alimentos_medio_hd.jpg`, `alimentos_dificil_hd.jpg` | `alimentos_menu_screen.dart` `_abrirNivel` |
-| Fácil/Médio/Difícil de Objetos (estudo) | `objetos_facil_hd.jpg`, `objetos_medio_hd.jpg`, `objetos_dificil_hd.jpg` | `objetos_menu_screen.dart` `_abrirNivel` |
+| Card do menu da categoria | `<cat>_facil/medio/dificil/temas.png` | `_CenaBotao` em `menu_categoria/menu_categoria_screen.dart` (`BoxFit.cover`) |
+| Contas: soma / subtração / multiplicação (estudo) | `contas_soma_hd.jpg` (mar), `contas_subtracao_hd.jpg` (deserto), `contas_multiplicacao_hd.jpg` (floresta) | `contas/cena_conta.dart`, pela operação de cada conta; divisão ainda sem arte (preto) |
+| Futebol Fácil/Médio/Difícil (estudo) | `futebol_facil_hd.jpg`, `futebol_medio_hd.jpg`, `futebol_dificil_hd.jpg` | `futebol_menu_screen.dart` `fundoDoNivel` |
+| Espaço Fácil/Médio/Difícil (estudo) | `espaco_facil_hd.jpg`, `espaco_medio_hd.jpg`, `espaco_dificil_hd.jpg` | `espaco_menu_screen.dart` `fundoDoNivel` |
+| Alimentos Fácil/Médio/Difícil (estudo) | `alimentos_facil_hd.jpg`, `alimentos_medio_hd.jpg`, `alimentos_dificil_hd.jpg` | `alimentos_menu_screen.dart` `fundoDoNivel` |
+| Fácil/Médio/Difícil de Objetos (estudo) | `objetos_facil_hd.jpg`, `objetos_medio_hd.jpg`, `objetos_dificil_hd.jpg` | `objetos_menu_screen.dart` `fundoDoNivel` |
 | Temas (fases) | `<cat>_temas_foto.png` | `<cat>/temas_screen.dart` (`BoxFit.fill` + aspect) |
 | Animais | `habitat_*.jpg`, `mapa_animais.jpg`, `mapa_mundi.jpg` | `_fundoImagemHabitat()` |
 | Animais › Ártico, Savana, Selva, Aquático e Aves/Fazenda (estudo) | `habitat_artico_hd.jpg`, `habitat_savana_hd.jpg`, `habitat_selva_hd.jpg`, `habitat_aquatico_hd.jpg`, `habitat_aves_hd.jpg` (Aves e Fazenda dividem a mesma) | `habitat_map_screen.dart` `_fundoImagemHabitat()`; a célula do mapa (`_assetFor`) segue com os recortes `habitat_artico.jpg` / `habitat_savana.jpg` / `habitat_selva.jpg` / `habitat_aquatico.jpg` / `habitat_aves.jpg` |
-| Home / Contas / Caça / Coleções | `home_fundo.jpg`, `contas_fundo.jpg`, `caca_fundo.jpg`, `colecao_fundo.jpg` (JPG 90 desde a v0.106.19) | cada tela, `cover` + véu |
+| Home / Contas (menu) / Caça (menu e jogo) / Coleções | `home_fundo.jpg`, `contas_fundo.jpg`, `caca_fundo.jpg`, `colecao_fundo.jpg` (JPG 90 desde a v0.106.19) | cada tela, `cover` + véu |
 
 ## Pendências
+- Divisão (Contas) não tem cena.
 - Nomes ainda usam o recorte pequeno (~500 px) como fundo do Estudo.

@@ -5,6 +5,8 @@ import '../../services/grade_caca.dart';
 import '../../services/progresso_repository.dart';
 import 'caca_classica_screen.dart';
 import '../../widgets/ajuste_pontuacao.dart';
+import '../../widgets/botao_vivo.dart';
+import '../menu_categoria/menu_categoria_screen.dart';
 
 /// Menu do Caça-palavras (molde ContasMenuScreen): a criança escolhe o TEMA
 /// das palavras (6 categorias, com o pool que já existe) e o NÍVEL
@@ -299,14 +301,17 @@ class _CacaMenuScreenState extends State<CacaMenuScreen> {
                             const EdgeInsets.symmetric(horizontal: 4),
                         child: SizedBox(
                           height: fileira,
-                          child: _TemaCard(
-                            key: Key(
-                                'caca-tema-${_temas[r * 3 + i].name}'),
-                            categoria: _temas[r * 3 + i],
-                            selecionado:
-                                _temas[r * 3 + i] == _tema,
-                            onTap: () => setState(
-                                () => _tema = _temas[r * 3 + i]),
+                          child: BotaoVivo(
+                            ordem: r * 3 + i,
+                            child: _TemaCard(
+                              key: Key(
+                                  'caca-tema-${_temas[r * 3 + i].name}'),
+                              categoria: _temas[r * 3 + i],
+                              selecionado:
+                                  _temas[r * 3 + i] == _tema,
+                              onTap: () => setState(
+                                  () => _tema = _temas[r * 3 + i]),
+                            ),
                           ),
                         ),
                       ),
@@ -497,19 +502,28 @@ class _NivelCard extends StatelessWidget {
               width: selecionado ? 3 : 1,
             ),
           ),
-          child: Center(
-            child: Text(
-              nivel.rotulo,
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w900,
-                  shadows: [
-                    Shadow(
-                        color: Colors.black,
-                        blurRadius: 4,
-                        offset: Offset(0, 1)),
-                  ]),
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              children: [
+                Text(kBichoDoNivel[nivel]!,
+                    style: const TextStyle(fontSize: 22)),
+                const SizedBox(width: 5),
+                Text(
+                  nivel.rotulo,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w900,
+                      shadows: [
+                        Shadow(
+                            color: Colors.black,
+                            blurRadius: 4,
+                            offset: Offset(0, 1)),
+                      ]),
+                ),
+              ],
             ),
           ),
         ),

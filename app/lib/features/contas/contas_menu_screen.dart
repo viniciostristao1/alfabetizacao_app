@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/conta.dart';
 import '../../services/gerador_contas.dart';
+import '../../widgets/botao_vivo.dart';
 import 'conta_estudo_screen.dart';
 import 'escrever_contas_screen.dart';
 
@@ -32,33 +33,34 @@ class ContasMenuScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Cada item: (rótulo, sub, cor, ação).
-    final itens = <(String, String, Color, VoidCallback)>[
-      ('+ Soma', '1 dígito', _verde, () => _estudo(context, '🧮  Soma · 1 dígito',
+    // Cada item: (bicho, rótulo, sub, cor, ação). O bicho mora na cena da
+    // operação: mar na soma, deserto na subtração, floresta na multiplicação.
+    final itens = <(String, String, String, Color, VoidCallback)>[
+      ('🐠', '+ Soma', '1 dígito', _verde, () => _estudo(context, '🧮  Soma · 1 dígito',
           gerarContas(operacao: OperacaoConta.soma, digitos: 1))),
-      ('+ Soma', '2 dígitos', _verde, () => _estudo(context, '🧮  Soma · 2 dígitos',
+      ('🐙', '+ Soma', '2 dígitos', _verde, () => _estudo(context, '🧮  Soma · 2 dígitos',
           gerarContas(operacao: OperacaoConta.soma, digitos: 2))),
-      ('− Subtração', '1 dígito', _laranja, () => _estudo(
+      ('🦎', '− Subtração', '1 dígito', _laranja, () => _estudo(
           context, '🧮  Subtração · 1 dígito',
           gerarContas(operacao: OperacaoConta.subtracao, digitos: 1))),
-      ('− Subtração', '2 dígitos', _laranja, () => _estudo(
+      ('🐫', '− Subtração', '2 dígitos', _laranja, () => _estudo(
           context, '🧮  Subtração · 2 dígitos',
           gerarContas(operacao: OperacaoConta.subtracao, digitos: 2))),
-      ('+− Mistas', '1 dígito', _azul, () => _estudo(context, '🧮  Mistas · 1 dígito',
+      ('🐶', '+− Mistas', '1 dígito', _azul, () => _estudo(context, '🧮  Mistas · 1 dígito',
           gerarContas(operacao: OperacaoConta.mistas, digitos: 1))),
-      ('+− Mistas', '2 dígitos', _azul, () => _estudo(context, '🧮  Mistas · 2 dígitos',
+      ('🐺', '+− Mistas', '2 dígitos', _azul, () => _estudo(context, '🧮  Mistas · 2 dígitos',
           gerarContas(operacao: OperacaoConta.mistas, digitos: 2))),
-      ('× 2 à 7', 'fácil', _multi, () => _estudo(
+      ('🐰', '× 2 à 7', 'fácil', _multi, () => _estudo(
           context, '🧮  2 à 7 • fácil', gerarMultiplicacaoFacil())),
-      ('× 8 a 15', 'Médio', _medio, () => _estudo(
+      ('🦊', '× 8 a 15', 'Médio', _medio, () => _estudo(
           context, '🧮  8 a 15 • Médio', gerarMultiplicacaoMedio())),
-      ('÷ até 20', 'fácil', _divF, () => _estudo(
+      ('🐧', '÷ até 20', 'fácil', _divF, () => _estudo(
           context, '🧮  ÷ até 20 • fácil', gerarDivisaoFacil())),
-      ('÷ até 100', 'difícil', _divD, () => _estudo(
+      ('🐻', '÷ até 100', 'difícil', _divD, () => _estudo(
           context, '🧮  ÷ até 100 • difícil', gerarDivisaoDificil())),
-      ('🔟 Até 20', 'soma até 20', _teal,
+      ('🐬', '🔟 Até 20', 'soma até 20', _teal,
           () => _estudo(context, '🧮  Até 20', gerarContasAte(20))),
-      ('✏️ Escrever', 'as suas contas', _rosa, () => Navigator.of(context).push(
+      ('🦉', '✏️ Escrever', 'as suas contas', _rosa, () => Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => const EscreverContasScreen()))),
     ];
 
@@ -107,9 +109,19 @@ class ContasMenuScreen extends StatelessWidget {
                       crossAxisSpacing: 10,
                       childAspectRatio: 2.3,
                       children: [
-                        for (final (rotulo, sub, cor, onTap) in itens)
-                          _ContaCard(
-                              titulo: rotulo, sub: sub, cor: cor, onTap: onTap),
+                        for (final (i, (bicho, rotulo, sub, cor, onTap))
+                            in itens.indexed)
+                          BotaoVivo(
+                            ordem: i,
+                            bicho: bicho,
+                            raio: 16,
+                            fracaoBicho: 0.5,
+                            child: _ContaCard(
+                                titulo: rotulo,
+                                sub: sub,
+                                cor: cor,
+                                onTap: onTap),
+                          ),
                       ],
                     ),
                   ),
@@ -168,70 +180,27 @@ class _ContaCard extends StatelessWidget {
   }
 }
 
+/// "+ Soma": o sinal maior que a palavra. Título sem sinal (Até 20, Escrever)
+/// sai num tamanho só.
 class _TituloComSimbolo extends StatelessWidget {
   const _TituloComSimbolo({required this.titulo});
   final String titulo;
+
+  static TextStyle _estilo(double tamanho) => TextStyle(
+      fontSize: tamanho, fontWeight: FontWeight.w900, color: Colors.white);
+
   @override
   Widget build(BuildContext context) {
-    if (titulo.startsWith('+−') || titulo.startsWith('+-')) {
-      return RichText(
-        textAlign: TextAlign.center,
-        text: const TextSpan(
-          children: [
-            TextSpan(text: '+− ', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Colors.white)),
-            TextSpan(text: 'Mistas', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Colors.white)),
-          ],
-        ),
-      );
+    final sinal = RegExp(r'^(\+−|[+−×÷]) ').stringMatch(titulo);
+    if (sinal == null) {
+      return Text(titulo, textAlign: TextAlign.center, style: _estilo(17));
     }
-    if (titulo.startsWith('+ ')) {
-      return RichText(
-        textAlign: TextAlign.center,
-        text: TextSpan(
-          children: [
-            const TextSpan(text: '+ ', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Colors.white)),
-            TextSpan(text: titulo.substring(2), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Colors.white)),
-          ],
-        ),
-      );
-    }
-    if (titulo.startsWith('− ')) {
-      return RichText(
-        textAlign: TextAlign.center,
-        text: TextSpan(
-          children: [
-            const TextSpan(text: '− ', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Colors.white)),
-            TextSpan(text: titulo.substring(2), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Colors.white)),
-          ],
-        ),
-      );
-    }
-    if (titulo.startsWith('× ')) {
-      return RichText(
-        textAlign: TextAlign.center,
-        text: TextSpan(
-          children: [
-            const TextSpan(text: '× ', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Colors.white)),
-            TextSpan(text: titulo.substring(2), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Colors.white)),
-          ],
-        ),
-      );
-    }
-    if (titulo.startsWith('÷ ')) {
-      return RichText(
-        textAlign: TextAlign.center,
-        text: TextSpan(
-          children: [
-            const TextSpan(text: '÷ ', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Colors.white)),
-            TextSpan(text: titulo.substring(2), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Colors.white)),
-          ],
-        ),
-      );
-    }
-    return Text(
-      titulo,
+    return Text.rich(
+      TextSpan(children: [
+        TextSpan(text: sinal, style: _estilo(24)),
+        TextSpan(text: titulo.substring(sinal.length), style: _estilo(19)),
+      ]),
       textAlign: TextAlign.center,
-      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Colors.white),
     );
   }
 }

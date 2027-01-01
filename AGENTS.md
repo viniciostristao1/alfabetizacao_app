@@ -137,8 +137,8 @@ cd .. && python3 scripts/guarda_docs.py        # docs: tem de imprimir "ok"
 Não se aplica. A ponte com a Muse foi desativada em 2026-12-08, por decisão do dono: ideias e decisões são conversadas direto com o Claude Code. O script e a skill da ponte saíram do repositório (estão no histórico do git). O arquivo antigo da ponte, até a entrada T012, ficou no Drive só como histórico.
 
 ## 7. Estado atual (atualizar a cada versão; item do §5)
-**Atualizado em 2026-12-12 · versão `0.107.0+173`** (pubspec e `kVersao` iguais, conferido em 2026-12-12).
-- **Testes:** 289, em 40 arquivos `*_test.dart`, todos verdes em 2026-12-12 junto com `flutter analyze lib/ test/` limpo (o `temas_paisagem_test.dart` trouxe 14).
+**Atualizado em 2027-01-01 · versão `0.108.0+174`** (pubspec e `kVersao` iguais), **ainda não publicada**: espera o "pode executar" do dono.
+- **Testes:** 313, em 43 arquivos `*_test.dart`, todos verdes em 2027-01-01 junto com `flutter analyze lib/ test/` limpo (o `temas_paisagem_test.dart` trouxe 14).
 - **Publicado:** release `v0.107.0` (Latest, 2026-12-12), APK universal de 94,3 MiB (arm64-v8a, armeabi-v7a e x86_64), CI verde e APK baixado e aberto como zip. A anterior, `v0.106.19`, tinha os 4 fundos de tela em JPG 90.
 - **Docs de 2026-12-11 (sem versão nova):** padronização pela Bíblia dos projetos:
   - diário e atualizações antigas em `docs/`;
@@ -146,12 +146,18 @@ Não se aplica. A ponte com a Muse foi desativada em 2026-12-08, por decisão do
   - guarda `scripts/guarda_docs.py`;
   - skill `nova-categoria` e `IMPOSSIVEL.md`;
   - regra de reorganizar o código (§1).
+- **v0.108.0 (2027-01-01, pedido do dono):**
+  - Caça-Palavras refeito: arrasto corrigido (30% a 37% dos arrastos certos eram recusados), tabuleiro claro, toque na primeira e na última letra, dica com mãozinha;
+  - cenas do dono nas Contas: mar na soma, deserto na subtração, floresta na multiplicação. **Falta a da divisão**;
+  - botões vivos com bichos (`widgets/botao_vivo.dart`) e um menu só para 5 categorias (`features/menu_categoria/`);
+  - **a confirmar com ele:** "animais nos botões" pode ter sido "animações" (mensagem ditada). Foram feitos os dois.
 - **v0.107.0 (2026-12-12):** as 4 telas de Temas viraram uma (`features/temas/`), com a faísca no caminho e a festa no último tema. Objetos: o caminho agora liga anel a anel.
 - **Próximo: animações** (pedido do dono em 2026-12-11). O dono escolheu a faísca, a festa e o **cenário vivo** (letra G da página de ideias).
   - Falta o cenário vivo nas 4 fotos dos Temas. Antes, prévias das outras 3 fotos para ele aprovar; depois, "pode executar".
   - Plano e decisões em aberto: `IDEIAS.md`, seção Animações.
 - **Fundos HD por nível:** já estão Objetos, Alimentos, Espaço e Futebol (3 níveis cada) e os 5 habitats de Animais. Falta Nomes (3 níveis), à espera das imagens do dono. Tabela em `IMAGENS.md`.
 - **Para o dono testar no aparelho:**
+  - a v0.108.0: o arrasto do Caça-Palavras com o dedo da criança, a leitura da conta sobre as cenas e os bichos;
   - a v0.107.0: a faísca ao voltar de um tema terminado, a festa no último tema e o caminho dos Objetos (conferido só em quadros PNG, não no aparelho);
   - a v0.106.19: Home, Contas, Caça-Palavras e Coleções devem parecer iguais, agora em JPG;
   - a calibragem do Modo Microfone com a voz da criança (`IDEIAS.md`).
@@ -193,7 +199,7 @@ Não se aplica. A ponte com a Muse foi desativada em 2026-12-08, por decisão do
 - `features/` — `home/`, `estudo/` (palavra ou frase + fundo + caneta), uma pasta por categoria
   (`objetos`, `alimentos`, `nomes`, `espaco`, `futebol`, `contas`, `escrever`, `historinhas`,
   `jogo_da_velha`, `caca_palavras`, `habitat` = mapa de habitats dos Animais, `mapa_mundi`) e as de
-  apoio (`selecao`, `colecao`, `config`, `temas` = a tela de Temas comum às 4 categorias, com a
+  apoio (`selecao`, `colecao`, `config`, `menu_categoria` = o menu comum a Objetos, Alimentos, Nomes, Espaço e Futebol, `temas` = a tela de Temas comum às 4 categorias, com a
   faísca e a festa; cada categoria só passa os dados em `xxx_temas_screen.dart`).
 - `main.dart` — trava paisagem e tela cheia (`immersiveSticky`) no app todo; o Estudo garante paisagem ao sair.
 

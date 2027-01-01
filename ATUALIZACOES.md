@@ -4,6 +4,15 @@ Mudanças visíveis para o usuário. Topo = mais recente.
 
 Passou de 15 entradas: as mais velhas (deixando 10) vão para `docs/atualizacoes/`, num arquivo com a data de corte no nome, com o texto intacto. Até 01/12/2026 (v0.1.0 a v0.106.9): [`docs/atualizacoes/ATUALIZACOES_ate_2026-12-01.md`](docs/atualizacoes/ATUALIZACOES_ate_2026-12-01.md).
 
+## v0.108.0 (2027-01-01)
+- **Caça-Palavras muito mais fácil de usar:** a faixa colorida acompanha o dedo, e a letra acende assim que o dedo chega nela. Antes, palavras certas eram recusadas, principalmente na diagonal.
+  - Também dá para tocar na primeira letra e depois na última, ou arrastar de trás para frente.
+  - Se o dedo escorregar uma letra a mais, vale do mesmo jeito.
+  - Tabuleiro claro e maior; cada palavra achada fica com a sua cor; as letras que a criança vai juntando aparecem escritas ao lado.
+  - **Lâmpada de dica:** um toque mostra a primeira letra; outro, a mãozinha mostra a palavra. No primeiro jogo ela ensina sozinha.
+- **Contas com cenário:** soma no fundo do mar, subtração no deserto e multiplicação na floresta. A bolinha colorida do topo liga e desliga a imagem.
+- **Bichos nos botões:** o pintinho é o fácil, a raposa é o médio, o leão é o difícil e o macaco é Temas, em todas as categorias. Os botões entram com um pulinho e afundam no toque.
+
 ## v0.107.0 (2026-12-12)
 - **Faísca nos Temas:** ao voltar de um tema que você acabou de terminar, uma faísca corre pelo caminho até o próximo tema, que acorda com ondas de luz.
 - **Festa no último tema:** ao terminar o último tema da categoria, sai confete do anel, abrem-se ondas de luz e uma faísca percorre o caminho inteiro.

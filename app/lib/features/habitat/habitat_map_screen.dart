@@ -9,6 +9,7 @@ import '../estudo/estudo_screen.dart';
 import '../mapa_mundi/mapa_mundi_screen.dart';
 import '../selecao/selecao_animais_screen.dart';
 import '../../widgets/ajuste_pontuacao.dart';
+import '../../widgets/botao_vivo.dart';
 
 /// Mapa de HABITATS dos animais (PAISAGEM, tela cheia). A imagem
 /// `assets/habitats/mapa_animais.jpg` (grade 3×2) aparece **inteira** (nada é
@@ -170,11 +171,14 @@ class _HabitatMapScreenState extends State<HabitatMapScreen> {
                     children: [
                       for (int col = 0; col < kHabitatColunas; col++) ...[
                         Expanded(
-                          child: _CenaHabitat(
-                            asset: _assetFor(col, row),
-                            habitat: _habitatEm(col, row),
-                            onHabitat: _abrirHabitat,
-                            onMapaMundi: _abrirMapaMundi,
+                          child: BotaoVivo(
+                            ordem: row * kHabitatColunas + col,
+                            child: _CenaHabitat(
+                              asset: _assetFor(col, row),
+                              habitat: _habitatEm(col, row),
+                              onHabitat: _abrirHabitat,
+                              onMapaMundi: _abrirMapaMundi,
+                            ),
                           ),
                         ),
                         if (col < kHabitatColunas - 1) const SizedBox(width: 4),
